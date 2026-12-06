@@ -498,6 +498,25 @@
     return dict && Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : null;
   }
 
+  /* Carry the chosen language through internal navigation.
+     localStorage can be unavailable or partitioned (e.g. file:// preview),
+     so every internal page link gets (or loses) a ?lang= parameter. */
+  function propagate(lang) {
+    if (typeof URL === "undefined") return;
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var raw = a.getAttribute("href");
+      if (!raw || raw.charAt(0) === "#") return;
+      if (/^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (e) { return; }
+      var isPage = /\.html(\?|#|$)/i.test(u.pathname);
+      if (!isPage || u.origin !== location.origin) return;
+      if (lang !== "de") u.searchParams.set("lang", lang);
+      else u.searchParams.delete("lang");
+      a.href = u.href;
+    });
+  }
+
   function apply(lang) {
     current = STRINGS[lang] ? lang : "de";
     document.documentElement.setAttribute("lang", current);
@@ -521,6 +540,8 @@
     document.querySelectorAll(".lang").forEach(function (wg) {
       wg.setAttribute("data-lang", current);
     });
+
+    propagate(current);
 
     try { localStorage.setItem(STORAGE_KEY, current); } catch (e) { /* private mode */ }
     document.dispatchEvent(new CustomEvent("auner:lang", { detail: { lang: current } }));

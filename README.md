@@ -37,8 +37,12 @@ robots.txt, sitemap.xml
 
 ## Sprache & Texte
 
-- Umschalter oben rechts, Wahl wird gespeichert (localStorage), teilbar per
-  URL-Parameter, z. B. `kontakt.html?lang=en`. Ohne JavaScript: deutsche Inhalte.
+- Umschalter oben rechts. Die Wahl bleibt auf allen Seiten erhalten, doppelt
+  abgesichert: per localStorage **und** automatisch an alle internen Links
+  gehängt (`?lang=en`), damit sie auch ohne Speicher (z. B. lokale Vorschau
+  über Dateiöffnen) beim Navigieren erhalten bleibt. Zurück auf DE räumt die
+  Parameter wieder weg. Teilbar per URL, z. B. `kontakt.html?lang=en`.
+  Ohne JavaScript: deutsche Inhalte.
 - Deutsche Texte ohne Anglizismen. Rechtstexte nur auf Deutsch (mit Hinweis im EN-Modus).
 - **Formular ohne Backend**: Absenden öffnet das E-Mail-Programm mit vorbereiteter
   Nachricht (mailto). Es werden keine Daten auf der Website gespeichert oder versendet.
