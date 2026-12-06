@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-title="meta.title.home">Ingenieurbüro Auner — Grabenfräsen für den Energie- und Versorgungsnetzausbau</title>
+  <title data-i18n-title="meta.title.home">Ingenieurbüro Auner · Grabenfräsen für den Energie- und Versorgungsnetzausbau</title>
   <meta name="description" content="Ingenieurbüro Auner aus Schwalmtal in NRW: Frästechnik für den Grabenaushub im Energie- und Versorgungsnetzausbau. Wir schaufeln nicht – wir fräsen.">
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ingenieurbüro Auner">
   <meta property="og:locale" content="de_DE">
@@ -66,7 +67,7 @@
 
   <main id="main">
 
-    <!-- Hero -->
+    <!-- Hero + machine stage -->
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
@@ -78,28 +79,28 @@
               <span data-i18n="hero.cta.services">Leistungen entdecken</span>
               <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
-            <a class="btn btn--inverse-outline" href="maschine.html">
+            <a class="btn btn--ghost" href="maschine.html">
               <span data-i18n="hero.cta.machine">Die Maschine ansehen</span>
               <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
           </div>
           <span class="chip chip--dev"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="chip.dev">In Entwicklung</span></span>
         </div>
-        <div class="hero__visual">
+        <div class="stage" data-tilt data-lightbox>
           <figure class="frame">
             <span class="frame__tick frame__tick--tl" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--tr" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--bl" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--br" aria-hidden="true"></span>
-            <div class="frame__media">
+            <button type="button" class="stage__zoom" data-lightbox-open aria-label="Ansicht vergrößern" data-i18n-aria="machine.stage.enlarge">
               <picture>
                 <source srcset="assets/img/fraese.webp" type="image/webp">
                 <img src="assets/img/fraese-fallback.png" alt="3D-Studie der Fräsmaschine mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738" data-i18n-aria="hero.frame.alt" fetchpriority="high">
               </picture>
-            </div>
+            </button>
             <figcaption class="frame__meta">
-              <span><strong data-i18n="hero.frame.title">3D-Studie der Grabenfräse</strong></span>
-              <span data-i18n="hero.frame.ref">IBA-01 · Konzeptstudie</span>
+              <span><strong data-lightbox-caption data-i18n="hero.frame.title">3D-Studie der Grabenfräse</strong></span>
+              <span><span data-i18n="hero.frame.ref">IBA-01 · Konzeptstudie</span> · <span data-i18n="machine.stage.enlarge">Ansicht vergrößern</span></span>
             </figcaption>
           </figure>
         </div>
@@ -107,7 +108,7 @@
     </section>
 
     <!-- Metrics -->
-    <section class="section--dark metrics" aria-label="Kennzahlen">
+    <section class="metrics" aria-label="Kennzahlen">
       <div class="container metrics__grid">
         <div class="metric" data-reveal>
           <p class="metric__value"><span data-count-to="4">4</span></p>
@@ -129,12 +130,12 @@
     </section>
 
     <!-- Services preview -->
-    <section class="section section--tint">
+    <section class="section section--ink">
       <div class="container">
         <div class="section-head section-head--row" data-reveal>
           <div class="section-head__intro">
             <p class="eyebrow" data-i18n="home.services.eyebrow">Leistungen</p>
-            <h2 class="h-section" data-i18n="home.services.title">Engineering für Spezialmaschinen</h2>
+            <h2 class="h-section" data-i18n="home.services.title">Entwicklung von Spezialmaschinen</h2>
             <p class="lead" data-i18n="home.services.sub">Von der Konzeptstudie bis zur Validierung: Wir entwickeln Maschinen, die Bauprozesse im Energie- und Versorgungsnetzausbau leistungsfähiger machen.</p>
           </div>
           <a class="link-arrow" href="leistungen.html">
@@ -144,17 +145,17 @@
         </div>
         <div class="grid grid--3">
           <article class="card" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+            <p class="card__num">01</p>
             <h3 class="h-card" data-i18n="home.services.c1.t">Spezialmaschinenentwicklung</h3>
             <p data-i18n="home.services.c1.d">Konzept und Gesamtauslegung von Spezialmaschinen für den Tiefbau.</p>
           </article>
           <article class="card" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4-11.5 11.5a2.1 2.1 0 0 1-3-3L16.5 6.5Z"/><path d="m14 4 1-1 4 4-1 1"/><path d="m2 22 4-2-2-2Z"/></svg></div>
+            <p class="card__num">02</p>
             <h3 class="h-card" data-i18n="home.services.c2.t">Konstruktion &amp; CAD</h3>
             <p data-i18n="home.services.c2.d">Modulare Auslegung von Fräs-, Aufnahme-, Förder- und Antriebsmodul.</p>
           </article>
           <article class="card" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+            <p class="card__num">03</p>
             <h3 class="h-card" data-i18n="home.services.c3.t">Prototyp &amp; Validierung</h3>
             <p data-i18n="home.services.c3.d">Aufbau eines Prototyps und Erprobung unter realen Einsatzbedingungen.</p>
           </article>
@@ -163,7 +164,7 @@
     </section>
 
     <!-- Machine preview -->
-    <section class="section">
+    <section class="section section--ink-2">
       <div class="container">
         <div class="section-head section-head--row" data-reveal>
           <div class="section-head__intro">
@@ -202,30 +203,30 @@
     </section>
 
     <!-- Sectors -->
-    <section class="section section--dark">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="home.sectors.eyebrow">Einsatzbereiche</p>
           <h2 class="h-section" data-i18n="home.sectors.title">Entwickelt für den Energie- und Versorgungsnetzausbau</h2>
         </div>
         <div class="grid grid--4">
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">01</p>
             <h3 class="h-card" data-i18n="sectors.s1.t">Stromtrassen</h3>
             <p data-i18n="sectors.s1.d">Erdkabel und Energieübertragung</p>
           </article>
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 5-6 10a6 6 0 0 0 12 0c0-5-6-10-6-10Z"/><path d="M12 13a2.5 2.5 0 0 0 2.5-2.5c0-1.5-2.5-4-2.5-4s-2.5 2.5-2.5 4A2.5 2.5 0 0 0 12 13Z"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">02</p>
             <h3 class="h-card" data-i18n="sectors.s2.t">Wasserstoff &amp; Fernwärme</h3>
             <p data-i18n="sectors.s2.d">Neue Leitungsnetze der Energiewende</p>
           </article>
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 9.2 6 13.5a6 6 0 0 0 12 0C18 9.2 12 2.7 12 2.7Z"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">03</p>
             <h3 class="h-card" data-i18n="sectors.s3.t">Wasser &amp; Abwasser</h3>
             <p data-i18n="sectors.s3.d">Großformatige Versorgungsgräben</p>
           </article>
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M12 12H5v4"/><path d="M12 12h7v4"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">04</p>
             <h3 class="h-card" data-i18n="sectors.s4.t">Weitere Infrastruktur</h3>
             <p data-i18n="sectors.s4.d">Gas-, Drainage- und industrielle Leitungstrassen</p>
           </article>
@@ -234,7 +235,7 @@
     </section>
 
     <!-- Workflow -->
-    <section class="section section--tint">
+    <section class="section section--ink">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="home.workflow.eyebrow">Vom Entwurf zur Baustelle</p>
@@ -247,7 +248,7 @@
           </li>
           <li class="step" data-reveal>
             <h3 data-i18n="workflow.s2.t">Konzept &amp; Konstruktion</h3>
-            <p data-i18n="workflow.s2.d">Auslegung der Module, der Hydraulik und der Steuerung — modular und fernsteuerbar.</p>
+            <p data-i18n="workflow.s2.d">Auslegung der Module, der Hydraulik und der Steuerung: modular und fernsteuerbar.</p>
           </li>
           <li class="step" data-reveal>
             <h3 data-i18n="workflow.s3.t">Prototyp &amp; Fertigung</h3>
@@ -262,7 +263,7 @@
     </section>
 
     <!-- Team preview -->
-    <section class="section">
+    <section class="section section--ink-2">
       <div class="container">
         <div class="section-head section-head--row" data-reveal>
           <div class="section-head__intro">
@@ -302,7 +303,7 @@
     </section>
 
     <!-- Partners -->
-    <section class="section section--dark">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="home.partners.eyebrow">Partner gesucht</p>
@@ -310,26 +311,26 @@
           <p class="lead" data-i18n="home.partners.sub">Wir entwickeln die Grabenfräse gemeinsam mit Partnern aus Bau und Industrie.</p>
         </div>
         <div class="partner-grid">
-          <article class="card card--dark partner-cta" data-reveal>
+          <article class="card partner-cta" data-reveal>
             <div>
               <p class="card__num">01</p>
               <h3 data-i18n="partners.p1.t">Anwender &amp; Pilotpartner</h3>
               <p data-i18n="partners.p1.d">Baustellenanforderungen und Einsatzbedingungen gemeinsam mit Anwendern validieren.</p>
             </div>
-            <a class="btn btn--inverse" href="kontakt.html">
+            <a class="btn btn--primary btn--sm" href="kontakt.html">
               <span data-i18n="partners.p1.cta">Als Pilotpartner melden</span>
-              <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
           </article>
-          <article class="card card--dark partner-cta" data-reveal>
+          <article class="card partner-cta" data-reveal>
             <div>
               <p class="card__num">02</p>
               <h3 data-i18n="partners.p2.t">Entwicklungspartner</h3>
               <p data-i18n="partners.p2.d">Maschinenbau, Komponenten und Prototyp gemeinsam entwickeln und validieren.</p>
             </div>
-            <a class="btn btn--inverse" href="kontakt.html">
+            <a class="btn btn--primary btn--sm" href="kontakt.html">
               <span data-i18n="partners.p2.cta">Als Entwicklungspartner melden</span>
-              <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
           </article>
         </div>
@@ -337,15 +338,15 @@
     </section>
 
     <!-- Contact band -->
-    <section class="section--dark cta-band" style="border-top: 1px solid var(--line-dark);">
+    <section class="section section--white cta-band">
       <div class="container" data-reveal>
         <h2 class="h-section" data-i18n="band.contact.title">Lassen Sie uns über den Grabenaushub von morgen sprechen.</h2>
         <div class="cta-band__actions">
           <a class="btn btn--primary" href="kontakt.html">
-            <span data-i18n="band.contact.cta">Kontakt aufnehmen</span>
+            <span data-i18n="band.contact.cta">Kontaktaufnahme</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--inverse-outline" href="mailto:info@ingenieurbuero-auner.com">info@ingenieurbuero-auner.com</a>
+          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com">info@ingenieurbuero-auner.com</a>
         </div>
       </div>
     </section>

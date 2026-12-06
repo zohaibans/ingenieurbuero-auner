@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-title="meta.title.contact">Kontakt — Ingenieurbüro Auner</title>
-  <meta name="description" content="Kontakt zum Ingenieurbüro Auner: E-Mail an info@ingenieurbuero-auner.com, Telefon 0176 618 77 599 oder Projektanfrage über unser Formular. Marcus Auner, Geschäftsführung, Schwalmtal.">
+  <title data-i18n-title="meta.title.contact">Kontakt · Ingenieurbüro Auner</title>
+  <meta name="description" content="Kontakt zum Ingenieurbüro Auner: E-Mail an info@ingenieurbuero-auner.com, Telefon 0176 618 77 599 oder Nachricht über unser Formular. Marcus Auner, Geschäftsführung, Schwalmtal.">
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <noscript>
     <style>
@@ -64,14 +65,14 @@
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow" data-i18n="page.contact.eyebrow">Kontakt</p>
-          <h1 class="h-display" style="font-size: clamp(2rem, 1.6rem + 2.4vw, 3.2rem);" data-i18n="page.contact.title">Sprechen Sie direkt mit uns.</h1>
+          <h1 class="h-display" style="font-size: clamp(2rem, 1.6rem + 2.2vw, 3rem);" data-i18n="page.contact.title">Sprechen Sie direkt mit uns.</h1>
           <p class="lead" data-i18n="page.contact.sub">Lassen Sie uns über den Grabenaushub von morgen sprechen.</p>
         </div>
       </div>
     </section>
 
     <!-- Contact flow -->
-    <section class="section section--tint">
+    <section class="section section--ink">
       <div class="container contact-flow">
 
         <!-- Rail: email first, then phone / address / person -->
@@ -96,30 +97,30 @@
           <div class="card contact-card" data-reveal>
             <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.2 2 2 0 0 1 4.1 1h2a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.4 2.1L7.1 8.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg></div>
             <h3 data-i18n="contact.phone.t">Telefon</h3>
-            <p data-i18n="contact.phone.d">Rufen Sie uns an — Sie sprechen direkt mit der Geschäftsführung.</p>
+            <p data-i18n="contact.phone.d">Rufen Sie uns an: Sie sprechen direkt mit der Geschäftsführung.</p>
             <a class="big" href="tel:+4917661877599">0176 618 77 599</a>
-            <p class="mono-label" style="color: var(--text-muted);"><span data-i18n="contact.phone.hours">Termine nach Vereinbarung</span></p>
+            <p class="mono-label" style="color: var(--muted);"><span data-i18n="contact.phone.hours">Termine nach Vereinbarung</span></p>
           </div>
 
           <div class="card contact-card" data-reveal>
             <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
             <h3 data-i18n="contact.address.t">Anschrift</h3>
             <address>Ingenieurbüro-Auner GmbH<br>Tulpenweg 12<br>41366 Schwalmtal</address>
-            <p class="mono-label" style="color: var(--text-muted);" data-i18n="contact.visit">Besuche nach Terminvereinbarung</p>
+            <p class="mono-label" style="color: var(--muted);" data-i18n="contact.visit">Besuche nach Terminvereinbarung</p>
           </div>
 
           <div class="card contact-card" data-reveal>
             <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
             <h3 data-i18n="contact.person.t">Ihr Ansprechpartner</h3>
             <p class="team-card__name" style="font-size: 1.1rem;">Marcus Auner</p>
-            <p class="mono-label" style="color: var(--accent-strong);" data-i18n="team.marcus.role">Geschäftsführung</p>
+            <p class="mono-label" style="color: var(--num);" data-i18n="team.marcus.role">Geschäftsführung</p>
           </div>
         </div>
 
         <!-- Inquiry form -->
         <div class="card form" data-reveal>
-          <h2 class="h-card" style="font-size: 1.3rem;" data-i18n="contact.form.title">Projektanfrage</h2>
-          <p class="text-muted" style="font-size: 0.95rem;" data-i18n="contact.form.sub">Schreiben Sie uns kurz zu Ihrem Vorhaben — wir melden uns zeitnah.</p>
+          <h2 class="h-card" style="font-size: 1.25rem;" data-i18n="contact.form.title">Kontaktaufnahme</h2>
+          <p class="text-muted" style="font-size: 0.95rem;" data-i18n="contact.form.sub">Schreiben Sie uns kurz zu Ihrem Vorhaben. Wir melden uns zeitnah.</p>
           <form data-inquiry-form novalidate>
             <div class="form__row">
               <div class="field">

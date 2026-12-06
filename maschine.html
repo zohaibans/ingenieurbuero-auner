@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-title="meta.title.machine">Die Grabenfräse — Ingenieurbüro Auner</title>
+  <title data-i18n-title="meta.title.machine">Die Grabenfräse · Ingenieurbüro Auner</title>
   <meta name="description" content="Die Grabenfräse des Ingenieurbüro Auner: Fräs-, Aufnahme-, Förder- und Antriebsmodul bündeln Bodenabtrag und Materialtransport in einem kontinuierlichen Arbeitsgang.">
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:image" content="https://ingenieurbuero-auner.com/assets/img/fraese-fallback.png">
   <link rel="stylesheet" href="assets/css/main.css">
   <noscript>
@@ -60,30 +61,30 @@
 
   <main id="main">
 
-    <!-- Page hero with machine visual -->
+    <!-- Page hero + machine stage -->
     <section class="hero hero--page">
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow" data-i18n="page.machine.eyebrow">Die Maschine</p>
-          <h1 class="h-display" style="font-size: clamp(2rem, 1.6rem + 2.4vw, 3.2rem);" data-i18n="page.machine.title">Die Grabenfräse</h1>
+          <h1 class="h-display" style="font-size: clamp(2rem, 1.6rem + 2.2vw, 3rem);" data-i18n="page.machine.title">Die Grabenfräse</h1>
           <p class="lead" data-i18n="page.machine.sub">Die Maschine ist in Entwicklung. Vier Module sollen Bodenabtrag und Materialtransport in einem kontinuierlichen Arbeitsgang bündeln.</p>
           <span class="chip chip--dev"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="chip.dev">In Entwicklung</span></span>
         </div>
-        <div class="hero__visual">
+        <div class="stage" data-tilt data-lightbox>
           <figure class="frame">
             <span class="frame__tick frame__tick--tl" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--tr" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--bl" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--br" aria-hidden="true"></span>
-            <div class="frame__media">
+            <button type="button" class="stage__zoom" data-lightbox-open aria-label="Ansicht vergrößern" data-i18n-aria="machine.stage.enlarge">
               <picture>
                 <source srcset="assets/img/fraese.webp" type="image/webp">
-                <img src="assets/img/fraese-fallback.png" alt="3D-Studie der Fräsmaschine mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738" data-i18n-aria="hero.frame.alt" loading="lazy">
+                <img src="assets/img/fraese-fallback.png" alt="3D-Studie der Fräsmaschine mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738" data-i18n-aria="hero.frame.alt" fetchpriority="high">
               </picture>
-            </div>
+            </button>
             <figcaption class="frame__meta">
-              <span><strong data-i18n="hero.frame.title">3D-Studie der Grabenfräse</strong></span>
-              <span data-i18n="hero.frame.ref">IBA-01 · Konzeptstudie</span>
+              <span><strong data-lightbox-caption data-i18n="hero.frame.title">3D-Studie der Grabenfräse</strong></span>
+              <span><span data-i18n="hero.frame.ref">IBA-01 · Konzeptstudie</span> · <span data-i18n="machine.stage.enlarge">Ansicht vergrößern</span></span>
             </figcaption>
           </figure>
         </div>
@@ -91,52 +92,40 @@
     </section>
 
     <!-- Modules -->
-    <section class="section section--tint">
+    <section class="section section--ink">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="page.machine.modules.eyebrow">Verfahren</p>
           <h2 class="h-section" data-i18n="page.machine.modules.title">Vier Module, ein Arbeitsgang</h2>
           <p class="lead" data-i18n="page.machine.sub">Die Maschine ist in Entwicklung. Vier Module sollen Bodenabtrag und Materialtransport in einem kontinuierlichen Arbeitsgang bündeln.</p>
         </div>
-        <div class="module-grid">
-          <article class="card module-card" data-reveal>
-            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M8 8V6M8 18v-2M16 8V6M16 18v-2"/></svg></div>
-            <div class="module-card__body">
-              <p class="card__num">01</p>
-              <h3 class="h-card" data-i18n="home.machine.m1">Fräsmodul</h3>
-              <p data-i18n="home.machine.m1d">Zwei Arme, gegenläufige Fräsköpfe</p>
-            </div>
+        <div class="grid grid--2">
+          <article class="card" data-reveal>
+            <p class="card__num">01</p>
+            <h3 class="h-card" data-i18n="home.machine.m1">Fräsmodul</h3>
+            <p data-i18n="home.machine.m1d">Zwei Arme, gegenläufige Fräsköpfe</p>
           </article>
-          <article class="card module-card" data-reveal>
-            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
-            <div class="module-card__body">
-              <p class="card__num">02</p>
-              <h3 class="h-card" data-i18n="home.machine.m2">Aufnahmemodul</h3>
-              <p data-i18n="home.machine.m2d">Nimmt das gelöste Material auf</p>
-            </div>
+          <article class="card" data-reveal>
+            <p class="card__num">02</p>
+            <h3 class="h-card" data-i18n="home.machine.m2">Aufnahmemodul</h3>
+            <p data-i18n="home.machine.m2d">Nimmt das gelöste Material auf</p>
           </article>
-          <article class="card module-card" data-reveal>
-            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h12m0 0-3-3m3 3-3 3"/><path d="M16 17H4m0 0 3-3m-3 3 3 3"/></svg></div>
-            <div class="module-card__body">
-              <p class="card__num">03</p>
-              <h3 class="h-card" data-i18n="home.machine.m3">Fördermodul</h3>
-              <p data-i18n="home.machine.m3d">Kontinuierlicher Austrag, beidseitig</p>
-            </div>
+          <article class="card" data-reveal>
+            <p class="card__num">03</p>
+            <h3 class="h-card" data-i18n="home.machine.m3">Fördermodul</h3>
+            <p data-i18n="home.machine.m3d">Kontinuierlicher Austrag, beidseitig</p>
           </article>
-          <article class="card module-card" data-reveal>
-            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-            <div class="module-card__body">
-              <p class="card__num">04</p>
-              <h3 class="h-card" data-i18n="home.machine.m4">Antriebsmodul</h3>
-              <p data-i18n="home.machine.m4d">Energie, Hydraulik, Steuerung</p>
-            </div>
+          <article class="card" data-reveal>
+            <p class="card__num">04</p>
+            <h3 class="h-card" data-i18n="home.machine.m4">Antriebsmodul</h3>
+            <p data-i18n="home.machine.m4d">Energie, Hydraulik, Steuerung</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Goals / why us -->
-    <section class="section">
+    <section class="section section--ink-2">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="page.machine.goals.eyebrow">Warum wir</p>
@@ -164,30 +153,30 @@
     </section>
 
     <!-- Sectors -->
-    <section class="section section--dark">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="page.machine.sectors.eyebrow">Einsatzbereiche</p>
           <h2 class="h-section" data-i18n="page.machine.sectors.title">Entwickelt für den Energie- und Versorgungsnetzausbau</h2>
         </div>
         <div class="grid grid--4">
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">01</p>
             <h3 class="h-card" data-i18n="sectors.s1.t">Stromtrassen</h3>
             <p data-i18n="sectors.s1.d">Erdkabel und Energieübertragung</p>
           </article>
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 5-6 10a6 6 0 0 0 12 0c0-5-6-10-6-10Z"/><path d="M12 13a2.5 2.5 0 0 0 2.5-2.5c0-1.5-2.5-4-2.5-4s-2.5 2.5-2.5 4A2.5 2.5 0 0 0 12 13Z"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">02</p>
             <h3 class="h-card" data-i18n="sectors.s2.t">Wasserstoff &amp; Fernwärme</h3>
             <p data-i18n="sectors.s2.d">Neue Leitungsnetze der Energiewende</p>
           </article>
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 9.2 6 13.5a6 6 0 0 0 12 0C18 9.2 12 2.7 12 2.7Z"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">03</p>
             <h3 class="h-card" data-i18n="sectors.s3.t">Wasser &amp; Abwasser</h3>
             <p data-i18n="sectors.s3.d">Großformatige Versorgungsgräben</p>
           </article>
-          <article class="card card--dark" data-reveal>
-            <div class="card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4"/><path d="M12 12H5v4"/><path d="M12 12h7v4"/></svg></div>
+          <article class="card" data-reveal>
+            <p class="card__num">04</p>
             <h3 class="h-card" data-i18n="sectors.s4.t">Weitere Infrastruktur</h3>
             <p data-i18n="sectors.s4.d">Gas-, Drainage- und industrielle Leitungstrassen</p>
           </article>
@@ -196,15 +185,15 @@
     </section>
 
     <!-- CTA band -->
-    <section class="section--dark cta-band" style="border-top: 1px solid var(--line-dark);">
+    <section class="section section--white cta-band">
       <div class="container" data-reveal>
         <h2 class="h-section" data-i18n="page.machine.band.title">Bringen wir die Grabenfräse gemeinsam auf die Baustelle.</h2>
         <div class="cta-band__actions">
           <a class="btn btn--primary" href="kontakt.html">
-            <span data-i18n="band.contact.cta">Kontakt aufnehmen</span>
+            <span data-i18n="band.contact.cta">Kontaktaufnahme</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--inverse-outline" href="team.html">
+          <a class="btn btn--ghost" href="team.html">
             <span data-i18n="home.team.link">Team kennenlernen</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>

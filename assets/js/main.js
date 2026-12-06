@@ -1,19 +1,15 @@
-/* Ingenieurbüro Auner — UI interactions
+/* Ingenieurbüro Auner · UI interactions
    Nav state, mobile menu, active link, scroll reveals, counters,
-   email copy, mailto-based inquiry form. No dependencies, no tracking. */
+   machine stage (tilt + lightbox), email copy, mailto inquiry form.
+   No dependencies, no tracking. */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var canHover = window.matchMedia("(hover: hover)").matches;
 
-  /* ---------- Header scroll state ---------- */
-  var header = document.querySelector(".header");
-  function onScroll() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  /* ---------- Header state ---------- */
+  /* (header is solid dark chrome; kept for potential future effects) */
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".nav__toggle");
@@ -84,7 +80,7 @@
     el.__counted = true;
     var target = parseInt(el.getAttribute("data-count-to"), 10) || 0;
     if (reduceMotion.matches || !isFinite(target)) { el.textContent = String(target); return; }
-    var dur = 1100, start = null;
+    var dur = 1000, start = null;
     function stepFn(ts) {
       if (start === null) start = ts;
       var p = Math.min(1, (ts - start) / dur);
@@ -94,6 +90,103 @@
     }
     requestAnimationFrame(stepFn);
   }
+
+  /* ---------- Machine stage: tilt ---------- */
+  if (canHover && !reduceMotion.matches) {
+    document.querySelectorAll("[data-tilt]").forEach(function (stage) {
+      var frame = stage.querySelector(".frame");
+      if (!frame) return;
+      var raf = null;
+      stage.addEventListener("mousemove", function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          var r = stage.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          frame.style.setProperty("--ry", (x * 3).toFixed(2) + "deg");
+          frame.style.setProperty("--rx", (-y * 2.2).toFixed(2) + "deg");
+        });
+      });
+      stage.addEventListener("mouseleave", function () {
+        frame.style.setProperty("--rx", "0deg");
+        frame.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---------- Machine stage: lightbox ---------- */
+  var lb = null, lbImg = null, lbCapLeft = null, lastFocus = null;
+
+  function ensureLightbox() {
+    if (lb) return lb;
+    lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.hidden = true;
+    lb.innerHTML =
+      '<div class="lightbox__backdrop" data-close></div>' +
+      '<figure class="lightbox__panel">' +
+      '  <button type="button" class="lightbox__close" data-close>' +
+      '    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>' +
+      '    <span class="lightbox__close-label"></span>' +
+      '  </button>' +
+      '  <img alt="">' +
+      '  <figcaption class="lightbox__caption"><strong></strong><span></span></figcaption>' +
+      '</figure>';
+    document.body.appendChild(lb);
+    lbImg = lb.querySelector("img");
+    lbCapLeft = lb.querySelector(".lightbox__caption strong");
+    lb.querySelector(".lightbox__caption span").setAttribute("data-i18n", "hero.frame.ref");
+    lb.querySelector(".lightbox__close-label").setAttribute("data-i18n", "lightbox.close");
+    /* apply current language to the dynamically created nodes */
+    var lang = (window.AunerI18n && window.AunerI18n.current()) || "de";
+    ["hero.frame.ref", "lightbox.close"].forEach(function (key) {
+      var txt = window.AunerI18n && window.AunerI18n.t(key, lang);
+      if (!txt) return;
+      if (key === "lightbox.close") lb.querySelector(".lightbox__close-label").textContent = txt;
+      else lb.querySelector(".lightbox__caption span").textContent = txt;
+    });
+    lb.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", closeLightbox);
+    });
+    return lb;
+  }
+
+  function openLightbox(src, alt, caption) {
+    ensureLightbox();
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || "";
+    lbCapLeft.textContent = caption || "";
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lightbox__close").focus();
+    document.addEventListener("keydown", onLbKey);
+  }
+
+  function closeLightbox() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", onLbKey);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function onLbKey(e) {
+    if (e.key === "Escape") closeLightbox();
+  }
+
+  document.querySelectorAll("[data-lightbox-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var img = btn.querySelector("img");
+      if (!img) return;
+      var stage = btn.closest("[data-lightbox]");
+      var cap = stage ? stage.querySelector("[data-lightbox-caption]") : null;
+      openLightbox(img.currentSrc || img.src, img.alt, cap ? cap.textContent : "");
+    });
+  });
 
   /* ---------- Copy email ---------- */
   document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
