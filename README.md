@@ -8,7 +8,7 @@ Der Nachfolger des bisherigen One-Pagers (Vite/React SPA, GitHub Pages).
 
 ```text
 index.html        Startseite (Hero, Maschinen-Bühne, Kennzahlen, Leistungs-/Team-Preview, Partner)
-leistungen.html   Leistungen & Kompetenzen, Projektverlauf, Qualität & Sicherheit
+leistungen.html   Leistungen & Kompetenzen, Qualität & Sicherheit
 maschine.html     Die Grabenfräse: Maschinen-Bühne, vier Module, Ziele, Einsatzbereiche
 team.html         Über uns + Firmenprofil + Team (Marcus Auner, Klaus Auner, Jan Hönninger)
 kontakt.html      E-Mail im Fokus, Kontaktaufnahme-Formular, Telefon, Anschrift
