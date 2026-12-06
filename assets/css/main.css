@@ -716,7 +716,7 @@ p { text-wrap: pretty; }
   text-align: center;
   padding-block: clamp(3.25rem, 2.75rem + 2.5vw, 5rem);
 }
-.cta-band .h-section { max-width: 28ch; }
+.cta-band .h-section { max-width: 28ch; margin-inline: auto; }
 .cta-band__actions { display: flex; flex-wrap: wrap; gap: 0.875rem; justify-content: center; }
 
 /* ==========================================================================
