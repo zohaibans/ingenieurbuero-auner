@@ -110,7 +110,7 @@
       "partners.p2.d": "Maschinenbau, Komponenten und Prototyp gemeinsam entwickeln und validieren.",
       "partners.p2.cta": "Als Entwicklungspartner melden",
 
-      "band.contact.title": "Lassen Sie uns über den Grabenaushub von morgen sprechen.",
+      "band.cta.title": "Sie haben eine Baustelle, die unser Verfahren brauchen könnte?",
       "band.contact.cta": "Kontaktaufnahme",
 
       "page.services.eyebrow": "Leistungen",
@@ -143,7 +143,6 @@
       "quality.q3.d": "Kontinuierlicher Arbeitsgang mit durchgehender Materialabfuhr statt einzelner Arbeitsschritte.",
       "quality.q4.t": "Praxisnähe",
       "quality.q4.d": "Erprobung unter realen Einsatzbedingungen, gemeinsam mit Anwendern von der Baustelle.",
-      "page.services.band.title": "Sie haben eine Baustelle, die unser Verfahren brauchen könnte?",
 
       "page.machine.eyebrow": "Die Maschine",
       "page.machine.title": "Die Grabenfräse",
@@ -161,7 +160,6 @@
       "goals.g3.d": "Die Maschine wird auf Fernsteuerung und ineinandergreifende Arbeitsschritte ausgelegt. Ziel ist, dass Fachkräfte seltener direkt im Gefahrenbereich stehen und dort arbeiten, wo ihr Können gebraucht wird.",
       "page.machine.sectors.eyebrow": "Einsatzbereiche",
       "page.machine.sectors.title": "Entwickelt für den Energie- und Versorgungsnetzausbau",
-      "page.machine.band.title": "Bringen wir die Grabenfräse gemeinsam auf die Baustelle.",
 
       "page.team.eyebrow": "Über uns",
       "page.team.title": "Wer hinter der Grabenfräse steht",
@@ -189,7 +187,6 @@
       "team.klaus.d": "Zuständig für Beschaffung, Komponenten und die Begleitung unserer Fertigungspartner.",
       "team.jan.role": "Technischer Leiter",
       "team.jan.d": "Verantwortlich für die technische Entwicklung der Grabenfräse und ihrer vier Module.",
-      "page.team.band.title": "Lassen Sie uns gemeinsam entwickeln.",
 
       "page.contact.eyebrow": "Kontakt",
       "page.contact.title": "Sprechen Sie direkt mit uns.",
@@ -342,7 +339,7 @@
       "partners.p2.d": "Develop and validate machinery, components and prototype together.",
       "partners.p2.cta": "Register as a development partner",
 
-      "band.contact.title": "Let's talk about the trench excavation of tomorrow.",
+      "band.cta.title": "Have a jobsite that could use our process?",
       "band.contact.cta": "Get in touch",
 
       "page.services.eyebrow": "Services",
@@ -375,7 +372,6 @@
       "quality.q3.d": "One continuous operation with uninterrupted material removal instead of separate work steps.",
       "quality.q4.t": "Practical relevance",
       "quality.q4.d": "Validation under real jobsite conditions, together with users from construction.",
-      "page.services.band.title": "Have a jobsite that could use our process?",
 
       "page.machine.eyebrow": "The machine",
       "page.machine.title": "The trench milling machine",
@@ -393,7 +389,6 @@
       "goals.g3.d": "The machine is designed for remote control and interlocking work steps. The goal: skilled workers should rarely stand directly in the danger zone and work where their skills are needed.",
       "page.machine.sectors.eyebrow": "Applications",
       "page.machine.sectors.title": "Built for energy and utility network construction",
-      "page.machine.band.title": "Let's bring the trench milling machine to the jobsite together.",
 
       "page.team.eyebrow": "About us",
       "page.team.title": "Who stands behind the trench miller",
@@ -421,7 +416,6 @@
       "team.klaus.d": "Responsible for procurement, components and supporting our manufacturing partners.",
       "team.jan.role": "Head of Engineering",
       "team.jan.d": "Responsible for the technical development of the trench milling machine and its four modules.",
-      "page.team.band.title": "Let's develop together.",
 
       "page.contact.eyebrow": "Contact",
       "page.contact.title": "Talk to us directly.",
