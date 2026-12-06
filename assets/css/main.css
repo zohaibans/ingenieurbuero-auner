@@ -491,6 +491,7 @@ p { text-wrap: pretty; }
 .hero .h-display .accent { color: var(--accent-strong); }
 .hero .lead { color: #475569; max-width: 46ch; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+.hero__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .hero__copy > * { opacity: 0; transform: translateY(14px); animation: hero-rise 0.6s var(--ease) forwards; }
 .hero__copy > *:nth-child(1) { animation-delay: 0.05s; }
