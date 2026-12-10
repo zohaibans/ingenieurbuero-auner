@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <noscript>
     <style>
@@ -72,6 +71,16 @@
             <span class="chip"><span data-i18n="chip.noproto">Noch kein Prototyp</span></span>
           </div>
         </div>
+        <figure class="visual-banner" data-reveal>
+          <picture>
+            <source srcset="assets/img/services-mech.webp" type="image/webp">
+            <img src="assets/img/services-mech.jpg" alt="Mechanische Zahnräder und Antriebstechnik im Maschinenbau" width="1200" height="720" data-i18n-alt="services.visual.alt" fetchpriority="high">
+          </picture>
+          <figcaption class="visual-banner__meta">
+            <strong data-i18n="services.visual.cap">Präzisionsmechanik · Konstruktion &amp; Auslegung</strong>
+            <span data-i18n="services.visual.tag">Entwicklung im eigenen Büro · Schwalmtal, NRW</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -174,7 +183,7 @@
     </section>
 
     <!-- Closing CTA -->
-    <section class="section section--white cta-band">
+    <section class="section cta-band">
       <div class="container" data-reveal>
         <h2 class="h-section" data-i18n="band.cta.title">Sie haben eine Baustelle, die unser Verfahren brauchen könnte?</h2>
         <div class="cta-band__actions">
@@ -182,7 +191,7 @@
             <span data-i18n="band.contact.cta">Kontaktaufnahme</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se">
+          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se" data-i18n-mailto="mailto.subject.machine">
             <span data-i18n="contact.email.write">E-Mail schreiben</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
@@ -230,7 +239,7 @@
       </div>
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> <span data-i18n="footer.rights">Ingenieurbüro-Auner GmbH</span></p>
-        <nav aria-label="Rechtliches">
+        <nav aria-label="Rechtliches" data-i18n-aria="footer.legal">
           <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
           <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
         </nav>

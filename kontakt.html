@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <noscript>
     <style>
@@ -79,9 +78,9 @@
         <div class="contact-rail">
           <div class="card email-card" data-reveal>
             <p class="email-card__label"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="contact.email.label">Bevorzugter Kontaktweg</span></p>
-            <a class="email-card__address" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se">info@ingenieurbuero-auner.com</a>
+            <a class="email-card__address" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se" data-i18n-mailto="mailto.subject.machine">info@ingenieurbuero-auner.com</a>
             <div class="email-card__actions">
-              <a class="btn btn--primary btn--sm" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se">
+              <a class="btn btn--primary btn--sm" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se" data-i18n-mailto="mailto.subject.machine">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 <span data-i18n="contact.email.write">E-Mail schreiben</span>
               </a>
@@ -110,10 +109,16 @@
           </div>
 
           <div class="card contact-card" data-reveal>
-            <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
             <h3 data-i18n="contact.person.t">Ihr Ansprechpartner</h3>
-            <p class="team-card__name" style="font-size: 1.1rem;">Marcus Auner</p>
-            <p class="mono-label" style="color: var(--num);" data-i18n="team.marcus.role">Geschäftsführung</p>
+            <div class="person-card">
+              <div class="person-card__avatar">
+                <picture><source srcset="assets/img/marcus.webp" type="image/webp"><img src="assets/img/marcus-fallback.png" alt="Marcus Auner" width="339" height="453" loading="lazy"></picture>
+              </div>
+              <div class="person-card__info">
+                <p class="team-card__name" style="font-size: 1.12rem;">Marcus Auner</p>
+                <p class="mono-label" style="color: var(--num);" data-i18n="team.marcus.role">Geschäftsführung</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -216,7 +221,7 @@
       </div>
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> <span data-i18n="footer.rights">Ingenieurbüro-Auner GmbH</span></p>
-        <nav aria-label="Rechtliches">
+        <nav aria-label="Rechtliches" data-i18n-aria="footer.legal">
           <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
           <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
         </nav>

@@ -43,8 +43,10 @@
       "hero.frame.ref": "IBA-01 · Konzeptstudie",
 
       "machine.stage.enlarge": "Ansicht vergrößern",
+      "machine.diagram.m4note": "Für breite und tief angelegte Infrastrukturgräben",
       "lightbox.close": "Schließen",
 
+      "metrics.aria": "Kennzahlen",
       "metrics.1.label": "Module in einem Arbeitsgang",
       "metrics.2.label": "Einsatzbereiche im Netzausbau",
       "metrics.3.label": "Köpfe im Kernteam",
@@ -114,6 +116,14 @@
       "band.cta.title": "Sie haben eine Baustelle, die unser Verfahren brauchen könnte?",
       "band.contact.cta": "Kontaktaufnahme",
 
+      "services.visual.alt": "Mechanische Zahnräder und Antriebstechnik im Maschinenbau",
+      "services.visual.cap": "Präzisionsmechanik · Konstruktion & Auslegung",
+      "services.visual.tag": "Entwicklung im eigenen Büro · Schwalmtal, NRW",
+      "sectors.s1.alt": "Hochspannungs-Stromtrasse für den Energie- und Netzausbau",
+      "sectors.s2.alt": "Industrielle Rohrleitungen für Wasserstoff- und Fernwärmenetze",
+      "sectors.s3.alt": "Großformatige Wasser- und Abwasserrohre für Versorgungsgräben",
+      "sectors.s4.alt": "Tiefbau-Infrastruktur und Leitungstrasse auf einer Baustelle",
+      "mailto.subject.machine": "Anfrage zur Grabenfräse",
       "page.services.eyebrow": "Leistungen",
       "page.services.title": "Ingenieurleistungen für den Energie- und Versorgungsnetzausbau",
       "page.services.sub": "Ingenieurbüro-Auner GmbH entwickelt Spezialmaschinen für den Energie- und Versorgungsnetzausbau. Unsere Zielgruppe sind Bau- und Spezialtiefbauunternehmen.",
@@ -284,8 +294,10 @@
       "hero.frame.ref": "IBA-01 · concept study",
 
       "machine.stage.enlarge": "Enlarge view",
+      "machine.diagram.m4note": "For wide and deep infrastructure trenches",
       "lightbox.close": "Close",
 
+      "metrics.aria": "Key figures",
       "metrics.1.label": "modules in one operation",
       "metrics.2.label": "sectors in network construction",
       "metrics.3.label": "people on the core team",
@@ -355,6 +367,14 @@
       "band.cta.title": "Have a jobsite that could use our process?",
       "band.contact.cta": "Get in touch",
 
+      "services.visual.alt": "Mechanical gears and drive engineering in machinery design",
+      "services.visual.cap": "Precision mechanics · Engineering & design",
+      "services.visual.tag": "In-house development · Schwalmtal, Germany",
+      "sectors.s1.alt": "High-voltage power lines for energy grid expansion",
+      "sectors.s2.alt": "Industrial steel pipelines for hydrogen and district heating networks",
+      "sectors.s3.alt": "Large-format water and wastewater utility pipes",
+      "sectors.s4.alt": "Civil engineering infrastructure and utility pipeline corridor",
+      "mailto.subject.machine": "Inquiry about the trench milling machine",
       "page.services.eyebrow": "Services",
       "page.services.title": "Engineering services for energy and utility network construction",
       "page.services.sub": "Ingenieurbüro-Auner GmbH develops special machinery for energy and utility network construction. Our target group are civil engineering and specialist construction companies.",
@@ -522,7 +542,7 @@
     document.documentElement.setAttribute("lang", current);
     var dict = STRINGS[current];
 
-    var els = document.querySelectorAll("[data-i18n], [data-i18n-placeholder], [data-i18n-aria], [data-i18n-title]");
+    var els = document.querySelectorAll("[data-i18n], [data-i18n-placeholder], [data-i18n-aria], [data-i18n-alt], [data-i18n-title], [data-i18n-mailto]");
     els.forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (key && dict[key] != null) el.innerHTML = dict[key];
@@ -530,8 +550,12 @@
       if (key && dict[key] != null) el.setAttribute("placeholder", dict[key]);
       key = el.getAttribute("data-i18n-aria");
       if (key && dict[key] != null) el.setAttribute("aria-label", dict[key]);
+      key = el.getAttribute("data-i18n-alt");
+      if (key && dict[key] != null) el.setAttribute("alt", dict[key]);
       key = el.getAttribute("data-i18n-title");
       if (key && dict[key] != null) document.title = dict[key];
+      key = el.getAttribute("data-i18n-mailto");
+      if (key && dict[key] != null) el.setAttribute("href", "mailto:" + EMAIL + "?subject=" + encodeURIComponent(dict[key]));
     });
 
     document.querySelectorAll("[data-lang-set]").forEach(function (btn) {

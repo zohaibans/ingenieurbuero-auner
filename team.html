@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
   <noscript>
     <style>
@@ -165,7 +164,7 @@
               <h3 data-i18n="partners.p1.t">Anwender &amp; Pilotpartner</h3>
               <p data-i18n="partners.p1.d">Baustellenanforderungen und Einsatzbedingungen gemeinsam mit Anwendern validieren.</p>
             </div>
-            <a class="btn btn--primary btn--sm" href="kontakt.html">
+            <a class="btn btn--primary btn--sm" href="kontakt.html?type=pilot">
               <span data-i18n="partners.p1.cta">Als Pilotpartner melden</span>
               <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
@@ -176,7 +175,7 @@
               <h3 data-i18n="partners.p2.t">Entwicklungspartner</h3>
               <p data-i18n="partners.p2.d">Maschinenbau, Komponenten und Prototyp gemeinsam entwickeln und validieren.</p>
             </div>
-            <a class="btn btn--primary btn--sm" href="kontakt.html">
+            <a class="btn btn--primary btn--sm" href="kontakt.html?type=entwicklung">
               <span data-i18n="partners.p2.cta">Als Entwicklungspartner melden</span>
               <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
@@ -186,7 +185,7 @@
     </section>
 
     <!-- Closing CTA -->
-    <section class="section section--white cta-band">
+    <section class="section cta-band">
       <div class="container" data-reveal>
         <h2 class="h-section" data-i18n="band.cta.title">Sie haben eine Baustelle, die unser Verfahren brauchen könnte?</h2>
         <div class="cta-band__actions">
@@ -194,7 +193,7 @@
             <span data-i18n="band.contact.cta">Kontaktaufnahme</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se">
+          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se" data-i18n-mailto="mailto.subject.machine">
             <span data-i18n="contact.email.write">E-Mail schreiben</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
@@ -242,7 +241,7 @@
       </div>
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> <span data-i18n="footer.rights">Ingenieurbüro-Auner GmbH</span></p>
-        <nav aria-label="Rechtliches">
+        <nav aria-label="Rechtliches" data-i18n-aria="footer.legal">
           <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
           <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
         </nav>

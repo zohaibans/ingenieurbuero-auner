@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Flyer A4 Z-Falz · Ingenieurbüro Auner</title>
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+
+  <div class="screen-banner screen-only">
+    <strong>Flyer · A4 quer, Z-Falz (Doppelfalz) · 2 Seiten, beidseitig drucken.</strong><br>
+    Druck: <span class="mono">beidseitig (Duplex), an langer Kante wenden, A4 quer, 100 % / keine Seitenanpassung</span> → 2-seitiges PDF.
+    Falzen: rechte Seite nach innen falten (bei 200&nbsp;mm), dann linke Seite herum (bei 100&nbsp;mm) — Titel <span class="mono">P1</span> liegt außen.
+    Papier: 170–250&nbsp;g/m². Panel-Nummern (P1–P6) nur in der Vorschau, drucken nicht mit. Datei als PDF speichern zum Verschicken.
+  </div>
+
+  <!-- ================= SEITE 1 · VORDERSITE ================= -->
+  <!-- Auslage linke→rechte: P6 | P2 | P3 -->
+  <section class="sheet">
+    <div class="fold fold--100"><span class="fold__label">FALZ 100</span></div>
+    <div class="fold fold--200"><span class="fold__label">FALZ 200</span></div>
+    <div class="fold fold--b fold--100"></div>
+    <div class="fold fold--b fold--200"></div>
+    <div class="panels">
+
+      <!-- P6 · Rückseite (außen hinten) -->
+      <article class="panel panel--100 panel--ink">
+        <span class="panel-tag screen-only">P6 · Rückseite außen</span>
+        <span class="sheet-tag screen-only">Seite 1 · Vorderseite</span>
+        <div class="brand">
+          <img src="../assets/img/emblem.png" alt="Emblem Ingenieurbüro Auner">
+          <span class="brand__name">Ingenieurbüro Auner<small>Maschinenbau · NRW</small></span>
+        </div>
+        <p class="h2" style="font-size:6mm;">Wir schaufeln nicht –<br>wir fräsen.</p>
+        <p class="email-big">info@ingenieurbuero-auner.com</p>
+        <div class="contact-lines">
+          <span><span class="mono-label">TEL&nbsp;</span>0176 618 77 599</span>
+          <span><span class="mono-label">WEB&nbsp;</span>ingenieurbuero-auner.com</span>
+          <span>Ingenieurbüro-Auner GmbH<br>Tulpenweg 12 · 41366 Schwalmtal</span>
+        </div>
+        <div class="chips">
+          <span class="chip chip--dev"><span class="chip__dot"></span>In Entwicklung</span>
+          <span class="chip"><span class="chip__dot"></span>Noch kein Prototyp</span>
+        </div>
+        <p class="footer-note">© 2026 Ingenieurbüro-Auner GmbH · Schwalmtal, NRW<br>Impressum &amp; Datenschutz: ingenieurbuero-auner.com</p>
+      </article>
+
+      <!-- P2 · Die Maschine -->
+      <article class="panel panel--100 panel--paper">
+        <span class="panel-tag screen-only">P2</span>
+        <p class="eyebrow">Die Maschine</p>
+        <h2 class="h2">Vier Module.<br>Ein Arbeitsgang.</h2>
+        <p class="body muted">Bodenabtrag und Materialtransport in einem kontinuierlichen Arbeitsgang gebündelt.</p>
+        <div class="grid grid--2">
+          <div class="card"><p class="num">01</p><h3 class="h3">Fräsmodul</h3><p class="body muted">Zwei Arme, gegenläufige Fräsköpfe</p></div>
+          <div class="card"><p class="num">02</p><h3 class="h3">Aufnahmemodul</h3><p class="body muted">Nimmt das gelöste Material auf</p></div>
+          <div class="card"><p class="num">03</p><h3 class="h3">Fördermodul</h3><p class="body muted">Kontinuierlicher Austrag, beidseitig</p></div>
+          <div class="card"><p class="num">04</p><h3 class="h3">Antriebsmodul</h3><p class="body muted">Energie, Hydraulik, Steuerung</p></div>
+        </div>
+        <p class="mono-label muted">AUF FERNSTEUERUNG AUSGELEGT</p>
+      </article>
+
+      <!-- P3 · Kennzahlen & Einsatzbereiche -->
+      <article class="panel panel--97 panel--ink">
+        <span class="panel-tag screen-only">P3</span>
+        <p class="eyebrow">Kennzahlen</p>
+        <div class="metrics" style="grid-template-columns:1fr 1fr;">
+          <div><p class="metric__value">4</p><p class="metric__label">Module in einem Arbeitsgang</p></div>
+          <div><p class="metric__value">4</p><p class="metric__label">Einsatzbereiche im Netzausbau</p></div>
+          <div><p class="metric__value">3</p><p class="metric__label">Köpfe im Kernteam</p></div>
+          <div><p class="metric__value">1</p><p class="metric__label">Prototyp als nächster Meilenstein</p></div>
+        </div>
+        <p class="eyebrow" style="margin-top:2mm;">Einsatzbereiche</p>
+        <ul class="list">
+          <li><strong>Stromtrassen</strong> — Erdkabel, Energieübertragung</li>
+          <li><strong>Wasserstoff &amp; Fernwärme</strong> — neue Leitungsnetze der Energiewende</li>
+          <li><strong>Wasser &amp; Abwasser</strong> — großformatige Versorgungsgräben</li>
+          <li><strong>Weitere Infrastruktur</strong> — Gas, Drainage, industrielle Leitungstrassen</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= SEITE 2 · RÜCKSEITE ================= -->
+  <!-- Auslage linke→rechte: P5 | P4 | P1 — duplex an langer Kante wenden, damit die x-Positionen deckungsgleich bleiben -->
+  <section class="sheet">
+    <div class="fold fold--100"><span class="fold__label">FALZ 100</span></div>
+    <div class="fold fold--200"><span class="fold__label">FALZ 200</span></div>
+    <div class="fold fold--b fold--100"></div>
+    <div class="fold fold--b fold--200"></div>
+    <div class="panels">
+
+      <!-- P5 · So entwickeln wir -->
+      <article class="panel panel--100 panel--paper">
+        <span class="panel-tag screen-only">P5</span>
+        <span class="sheet-tag screen-only">Seite 2 · Rückseite (an langer Kante wenden)</span>
+        <p class="eyebrow">Vom Entwurf zur Baustelle</p>
+        <h2 class="h2">So entwickeln wir</h2>
+        <ol class="steps">
+          <li><h3 class="h3">Anforderungen verstehen</h3><p class="body muted">Einsatzbedingungen mit Anwendern aus Bau und Spezialtiefbau klären.</p></li>
+          <li><h3 class="h3">Konzept &amp; Konstruktion</h3><p class="body muted">Module, Hydraulik, Steuerung — modular und fernsteuerbar ausgelegt.</p></li>
+          <li><h3 class="h3">Prototyp &amp; Fertigung</h3><p class="body muted">Komponenten beschaffen, Prototyp mit Fertigungspartnern aufbauen.</p></li>
+          <li><h3 class="h3">Validierung &amp; Begleitung</h3><p class="body muted">Erprobung auf der Baustelle: Aushubleistung, Energieverbrauch, Zuverlässigkeit, Arbeitssicherheit.</p></li>
+        </ol>
+        <p class="mono-label muted" style="margin-top:auto;">STATUS: KONZEPTSTUDIE · 3D-STUDIE · NOCH KEIN PROTOTYP</p>
+      </article>
+
+      <!-- P4 · Warum wir + Partner -->
+      <article class="panel panel--100 panel--ink2">
+        <span class="panel-tag screen-only">P4</span>
+        <p class="eyebrow">Warum wir</p>
+        <h2 class="h2">Neue Netze brauchen leistungsfähigere Bauprozesse.</h2>
+        <div class="grid" style="grid-template-columns:1fr;">
+          <div class="card"><p class="num">01</p><h3 class="h3">Schneller vorankommen</h3><p class="body muted">Fräsen und Abfördern im selben Zug — ein durchgehender Arbeitsgang.</p></div>
+          <div class="card"><p class="num">02</p><h3 class="h3">Ressourcen effizient nutzen</h3><p class="body muted">Eine Maschine statt unnötiger Fahr- und Schwenkbewegungen.</p></div>
+          <div class="card"><p class="num">03</p><h3 class="h3">Fachkräfte entlasten</h3><p class="body muted">Fernsteuerung: seltener direkt im Gefahrenbereich stehen.</p></div>
+        </div>
+        <p class="eyebrow" style="margin-top:2mm;">Partner gesucht</p>
+        <p class="body">Als Pilotpartner oder Entwicklungspartner melden:</p>
+        <p class="email-big" style="font-size:3.8mm;">info@ingenieurbuero-auner.com</p>
+      </article>
+
+      <!-- P1 · Titelseite (außen vorne) -->
+      <article class="panel panel--97 panel--ink">
+        <span class="panel-tag screen-only">P1 · Titelseite außen</span>
+        <div class="brand">
+          <img src="../assets/img/emblem.png" alt="Emblem Ingenieurbüro Auner">
+          <span class="brand__name">Ingenieurbüro Auner<small>Maschinenbau · NRW</small></span>
+        </div>
+        <p class="eyebrow">Maschinenbau aus NRW</p>
+        <h1 class="h-display">Wir schaufeln nicht – <span class="accent">wir fräsen.</span></h1>
+        <p class="lead">Wir entwickeln Grabenfräsen für den Energie- und Versorgungsnetzausbau.</p>
+        <figure class="frame" style="margin:0;">
+          <span class="frame__tick frame__tick--tl"></span>
+          <span class="frame__tick frame__tick--tr"></span>
+          <span class="frame__tick frame__tick--bl"></span>
+          <span class="frame__tick frame__tick--br"></span>
+          <img src="../assets/img/fraese-fallback.png" alt="3D-Studie der Grabenfräse mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738">
+          <figcaption class="frame__meta">
+            <span><strong>3D-Studie der Grabenfräse</strong></span>
+            <span>IBA-01 · Konzeptstudie</span>
+          </figcaption>
+        </figure>
+        <div class="chips">
+          <span class="chip chip--dev"><span class="chip__dot"></span>In Entwicklung</span>
+          <span class="chip"><span class="chip__dot"></span>Noch kein Prototyp</span>
+        </div>
+        <p class="footer-note">ingenieurbuero-auner.com</p>
+      </article>
+
+    </div>
+  </section>
+
+</body>
+</html>

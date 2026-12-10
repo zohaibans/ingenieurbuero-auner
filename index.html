@@ -8,18 +8,19 @@
   <meta name="theme-color" content="#0F172A">
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ingenieurbüro Auner">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://ingenieurbuero-auner.com/">
   <meta property="og:title" content="Wir schaufeln nicht – wir fräsen">
   <meta property="og:description" content="Wir entwickeln Grabenfräsen für den Energie- und Versorgungsnetzausbau.">
-  <meta property="og:image" content="https://ingenieurbuero-auner.com/assets/img/fraese-fallback.png">
+  <meta property="og:image" content="https://ingenieurbuero-auner.com/assets/img/fraese-clean.png">
   <link rel="stylesheet" href="assets/css/main.css">
   <noscript>
     <style>
       [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .diagram__line-bg, .diagram__line { stroke-dashoffset: 0 !important; }
+      .diagram__dot, .diagram__callout { opacity: 1 !important; transform: none !important; }
       .nav__toggle { display: none !important; }
       .nav__menu { display: grid; position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; }
       @media (min-width: 1024px) { .nav__menu { display: none; } }
@@ -70,23 +71,27 @@
     <!-- Hero + machine stage -->
     <section class="hero">
       <div class="container hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow" data-i18n="hero.eyebrow">Maschinenbau aus NRW</p>
-          <h1 class="h-display" data-i18n="hero.title">Wir schaufeln nicht – <span class="accent">wir fräsen.</span></h1>
-          <p class="lead" data-i18n="hero.sub">Wir entwickeln Grabenfräsen für den Energie- und Versorgungsnetzausbau.</p>
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="leistungen.html">
-              <span data-i18n="hero.cta.services">Leistungen entdecken</span>
-              <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="maschine.html">
-              <span data-i18n="hero.cta.machine">Die Maschine ansehen</span>
-              <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
+        <div class="hero__header">
+          <div class="hero__header-main">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Maschinenbau aus NRW</p>
+            <h1 class="h-display" data-i18n="hero.title">Wir schaufeln nicht – <span class="accent">wir fräsen.</span></h1>
+            <div class="hero__chips">
+              <span class="chip chip--dev"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="chip.dev">In Entwicklung</span></span>
+              <span class="chip"><span data-i18n="chip.noproto">Noch kein Prototyp</span></span>
+            </div>
           </div>
-          <div class="hero__chips">
-            <span class="chip chip--dev"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="chip.dev">In Entwicklung</span></span>
-            <span class="chip"><span data-i18n="chip.noproto">Noch kein Prototyp</span></span>
+          <div class="hero__header-side">
+            <p class="lead" data-i18n="hero.sub">Wir entwickeln Grabenfräsen für den Energie- und Versorgungsnetzausbau.</p>
+            <div class="hero__cta">
+              <a class="btn btn--accent" href="leistungen.html">
+                <span data-i18n="hero.cta.services">Leistungen entdecken</span>
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="maschine.html">
+                <span data-i18n="hero.cta.machine">Die Maschine ansehen</span>
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
           </div>
         </div>
         <div class="stage" data-tilt data-lightbox>
@@ -95,15 +100,88 @@
             <span class="frame__tick frame__tick--tr" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--bl" aria-hidden="true"></span>
             <span class="frame__tick frame__tick--br" aria-hidden="true"></span>
-            <button type="button" class="stage__zoom" data-lightbox-open aria-label="Ansicht vergrößern" data-i18n-aria="machine.stage.enlarge">
-              <picture>
-                <source srcset="assets/img/fraese.webp" type="image/webp">
-                <img src="assets/img/fraese-fallback.png" alt="3D-Studie der Fräsmaschine mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738" data-i18n-aria="hero.frame.alt" fetchpriority="high">
-              </picture>
-            </button>
+            <div class="diagram" data-diagram>
+              <button type="button" class="diagram__trigger" data-lightbox-open aria-label="Ansicht vergrößern" data-i18n-aria="machine.stage.enlarge">
+                <picture>
+                  <source srcset="assets/img/fraese-clean.webp" type="image/webp">
+                  <img src="assets/img/fraese-clean.png" alt="3D-Studie der Fräsmaschine mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738" data-i18n-alt="hero.frame.alt" fetchpriority="high">
+                </picture>
+              </button>
+              <svg class="diagram__svg" viewBox="0 0 1342 738" aria-hidden="true">
+                <g class="diagram__group diagram__group--1">
+                  <line class="diagram__line-bg" x1="924" y1="570" x2="1044" y2="652" pathLength="1"/>
+                  <line class="diagram__line" x1="924" y1="570" x2="1044" y2="652" pathLength="1"/>
+                  <circle class="diagram__dot-ring" cx="924" cy="570" r="10"/>
+                  <circle class="diagram__dot" cx="924" cy="570" r="6"/>
+                </g>
+                <g class="diagram__group diagram__group--2">
+                  <line class="diagram__line-bg" x1="726" y1="515" x2="315" y2="590" pathLength="1"/>
+                  <line class="diagram__line" x1="726" y1="515" x2="315" y2="590" pathLength="1"/>
+                  <circle class="diagram__dot-ring" cx="726" cy="515" r="10"/>
+                  <circle class="diagram__dot" cx="726" cy="515" r="6"/>
+                </g>
+                <g class="diagram__group diagram__group--3">
+                  <line class="diagram__line-bg" x1="577" y1="128" x2="1015" y2="62" pathLength="1"/>
+                  <line class="diagram__line" x1="577" y1="128" x2="1015" y2="62" pathLength="1"/>
+                  <circle class="diagram__dot-ring" cx="577" cy="128" r="10"/>
+                  <circle class="diagram__dot" cx="577" cy="128" r="6"/>
+                </g>
+                <g class="diagram__group diagram__group--4">
+                  <line class="diagram__line-bg" x1="335" y1="210" x2="265" y2="108" pathLength="1"/>
+                  <line class="diagram__line" x1="335" y1="210" x2="265" y2="108" pathLength="1"/>
+                  <circle class="diagram__dot-ring" cx="335" cy="210" r="10"/>
+                  <circle class="diagram__dot" cx="335" cy="210" r="6"/>
+                </g>
+              </svg>
+              <button type="button" class="diagram__callout diagram__callout--4" data-callout="4">
+                <span class="diagram__callout-head"><span class="diagram__callout-num">04</span><span data-i18n="home.machine.m4">Antriebsmodul</span></span>
+                <p class="diagram__callout-sub" data-i18n="home.machine.m4d">Energie, Hydraulik, Steuerung</p>
+                <p class="diagram__callout-note" data-i18n="machine.diagram.m4note">Für breite und tief angelegte Infrastrukturgräben</p>
+              </button>
+              <button type="button" class="diagram__callout diagram__callout--3" data-callout="3">
+                <span class="diagram__callout-head"><span class="diagram__callout-num">03</span><span data-i18n="home.machine.m3">Fördermodul</span></span>
+                <p class="diagram__callout-sub" data-i18n="home.machine.m3d">Kontinuierlicher Austrag, beidseitig</p>
+              </button>
+              <button type="button" class="diagram__callout diagram__callout--2" data-callout="2">
+                <span class="diagram__callout-head"><span class="diagram__callout-num">02</span><span data-i18n="home.machine.m2">Aufnahmemodul</span></span>
+                <p class="diagram__callout-sub" data-i18n="home.machine.m2d">Nimmt das gelöste Material auf</p>
+              </button>
+              <button type="button" class="diagram__callout diagram__callout--1" data-callout="1">
+                <span class="diagram__callout-head"><span class="diagram__callout-num">01</span><span data-i18n="home.machine.m1">Fräsmodul</span></span>
+                <p class="diagram__callout-sub" data-i18n="home.machine.m1d">Zwei Arme, gegenläufige Fräsköpfe</p>
+              </button>
+              <button type="button" class="diagram__pin diagram__pin--1" data-callout="1" aria-label="01">01</button>
+              <button type="button" class="diagram__pin diagram__pin--2" data-callout="2" aria-label="02">02</button>
+              <button type="button" class="diagram__pin diagram__pin--3" data-callout="3" aria-label="03">03</button>
+              <button type="button" class="diagram__pin diagram__pin--4" data-callout="4" aria-label="04">04</button>
+            </div>
+            <div class="diagram__legend">
+              <button type="button" class="diagram__legend-item" data-callout-target="1">
+                <strong><span>01</span><span data-i18n="home.machine.m1">Fräsmodul</span></strong>
+                <p data-i18n="home.machine.m1d">Zwei Arme, gegenläufige Fräsköpfe</p>
+              </button>
+              <button type="button" class="diagram__legend-item" data-callout-target="2">
+                <strong><span>02</span><span data-i18n="home.machine.m2">Aufnahmemodul</span></strong>
+                <p data-i18n="home.machine.m2d">Nimmt das gelöste Material auf</p>
+              </button>
+              <button type="button" class="diagram__legend-item" data-callout-target="3">
+                <strong><span>03</span><span data-i18n="home.machine.m3">Fördermodul</span></strong>
+                <p data-i18n="home.machine.m3d">Kontinuierlicher Austrag, beidseitig</p>
+              </button>
+              <button type="button" class="diagram__legend-item" data-callout-target="4">
+                <strong><span>04</span><span data-i18n="home.machine.m4">Antriebsmodul</span></strong>
+                <p data-i18n="home.machine.m4d">Energie, Hydraulik, Steuerung</p>
+              </button>
+            </div>
+            <div class="diagram__bar">
+              <button type="button" class="diagram__bar-btn" data-callout-target="1"><span>01</span><span data-i18n="home.machine.m1">Fräsmodul</span></button>
+              <button type="button" class="diagram__bar-btn" data-callout-target="2"><span>02</span><span data-i18n="home.machine.m2">Aufnahmemodul</span></button>
+              <button type="button" class="diagram__bar-btn" data-callout-target="3"><span>03</span><span data-i18n="home.machine.m3">Fördermodul</span></button>
+              <button type="button" class="diagram__bar-btn" data-callout-target="4"><span>04</span><span data-i18n="home.machine.m4">Antriebsmodul</span></button>
+            </div>
             <figcaption class="frame__meta">
               <span><strong data-lightbox-caption data-i18n="hero.frame.title">3D-Studie der Grabenfräse</strong></span>
-              <span><span data-i18n="hero.frame.ref">IBA-01 · Konzeptstudie</span> · <span data-i18n="machine.stage.enlarge">Ansicht vergrößern</span></span>
+              <span><span data-i18n="hero.frame.ref">IBA-01 · Konzeptstudie</span> · <button type="button" class="frame__enlarge" data-lightbox-open data-i18n="machine.stage.enlarge">Ansicht vergrößern</button></span>
             </figcaption>
           </figure>
         </div>
@@ -111,7 +189,7 @@
     </section>
 
     <!-- Metrics -->
-    <section class="metrics" aria-label="Kennzahlen">
+    <section class="metrics" aria-label="Kennzahlen" data-i18n-aria="metrics.aria">
       <div class="container metrics__grid">
         <div class="metric" data-reveal>
           <p class="metric__value"><span data-count-to="4">4</span></p>
@@ -181,25 +259,45 @@
           </a>
         </div>
         <div class="grid grid--4">
-          <article class="card" data-reveal>
-            <p class="card__num">01</p>
-            <h3 class="h-card" data-i18n="home.machine.m1">Fräsmodul</h3>
-            <p data-i18n="home.machine.m1d">Zwei Arme, gegenläufige Fräsköpfe</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">01</span>
+              <picture><source srcset="assets/img/mod-01-milling.webp" type="image/webp"><img src="assets/img/mod-01-milling.png" alt="Fräsmodul" width="800" height="500" loading="lazy" data-i18n-alt="home.machine.m1"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="home.machine.m1">Fräsmodul</h3>
+              <p data-i18n="home.machine.m1d">Zwei Arme, gegenläufige Fräsköpfe</p>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <p class="card__num">02</p>
-            <h3 class="h-card" data-i18n="home.machine.m2">Aufnahmemodul</h3>
-            <p data-i18n="home.machine.m2d">Nimmt das gelöste Material auf</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">02</span>
+              <picture><source srcset="assets/img/mod-02-pickup.webp" type="image/webp"><img src="assets/img/mod-02-pickup.png" alt="Aufnahmemodul" width="800" height="500" loading="lazy" data-i18n-alt="home.machine.m2"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="home.machine.m2">Aufnahmemodul</h3>
+              <p data-i18n="home.machine.m2d">Nimmt das gelöste Material auf</p>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <p class="card__num">03</p>
-            <h3 class="h-card" data-i18n="home.machine.m3">Fördermodul</h3>
-            <p data-i18n="home.machine.m3d">Kontinuierlicher Austrag, beidseitig</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">03</span>
+              <picture><source srcset="assets/img/mod-03-conveyor.webp" type="image/webp"><img src="assets/img/mod-03-conveyor.png" alt="Fördermodul" width="800" height="500" loading="lazy" data-i18n-alt="home.machine.m3"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="home.machine.m3">Fördermodul</h3>
+              <p data-i18n="home.machine.m3d">Kontinuierlicher Austrag, beidseitig</p>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <p class="card__num">04</p>
-            <h3 class="h-card" data-i18n="home.machine.m4">Antriebsmodul</h3>
-            <p data-i18n="home.machine.m4d">Energie, Hydraulik, Steuerung</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">04</span>
+              <picture><source srcset="assets/img/mod-04-drive.webp" type="image/webp"><img src="assets/img/mod-04-drive.png" alt="Antriebsmodul" width="800" height="500" loading="lazy" data-i18n-alt="home.machine.m4"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="home.machine.m4">Antriebsmodul</h3>
+              <p data-i18n="home.machine.m4d">Energie, Hydraulik, Steuerung</p>
+            </div>
           </article>
         </div>
       </div>
@@ -213,25 +311,45 @@
           <h2 class="h-section" data-i18n="home.sectors.title">Entwickelt für den Energie- und Versorgungsnetzausbau</h2>
         </div>
         <div class="grid grid--4">
-          <article class="card" data-reveal>
-            <p class="card__num">01</p>
-            <h3 class="h-card" data-i18n="sectors.s1.t">Stromtrassen</h3>
-            <p data-i18n="sectors.s1.d">Erdkabel und Energieübertragung</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">01</span>
+              <picture><source srcset="assets/img/sector-power.webp" type="image/webp"><img src="assets/img/sector-power.jpg" alt="Hochspannungs-Stromtrasse für den Energie- und Netzausbau" width="960" height="600" loading="lazy" data-i18n-alt="sectors.s1.alt"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="sectors.s1.t">Stromtrassen</h3>
+              <p data-i18n="sectors.s1.d">Erdkabel und Energieübertragung</p>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <p class="card__num">02</p>
-            <h3 class="h-card" data-i18n="sectors.s2.t">Wasserstoff &amp; Fernwärme</h3>
-            <p data-i18n="sectors.s2.d">Neue Leitungsnetze der Energiewende</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">02</span>
+              <picture><source srcset="assets/img/sector-hydrogen.webp" type="image/webp"><img src="assets/img/sector-hydrogen.jpg" alt="Industrielle Rohrleitungen für Wasserstoff- und Fernwärmenetze" width="960" height="600" loading="lazy" data-i18n-alt="sectors.s2.alt"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="sectors.s2.t">Wasserstoff &amp; Fernwärme</h3>
+              <p data-i18n="sectors.s2.d">Neue Leitungsnetze der Energiewende</p>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <p class="card__num">03</p>
-            <h3 class="h-card" data-i18n="sectors.s3.t">Wasser &amp; Abwasser</h3>
-            <p data-i18n="sectors.s3.d">Großformatige Versorgungsgräben</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">03</span>
+              <picture><source srcset="assets/img/sector-water.webp" type="image/webp"><img src="assets/img/sector-water.jpg" alt="Großformatige Wasser- und Abwasserrohre für Versorgungsgräben" width="960" height="600" loading="lazy" data-i18n-alt="sectors.s3.alt"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="sectors.s3.t">Wasser &amp; Abwasser</h3>
+              <p data-i18n="sectors.s3.d">Großformatige Versorgungsgräben</p>
+            </div>
           </article>
-          <article class="card" data-reveal>
-            <p class="card__num">04</p>
-            <h3 class="h-card" data-i18n="sectors.s4.t">Weitere Infrastruktur</h3>
-            <p data-i18n="sectors.s4.d">Gas-, Drainage- und industrielle Leitungstrassen</p>
+          <article class="card card--media" data-reveal>
+            <div class="card__media">
+              <span class="card__badge">04</span>
+              <picture><source srcset="assets/img/sector-infra.webp" type="image/webp"><img src="assets/img/sector-infra.jpg" alt="Tiefbau-Infrastruktur und Leitungstrasse auf einer Baustelle" width="960" height="600" loading="lazy" data-i18n-alt="sectors.s4.alt"></picture>
+            </div>
+            <div class="card__body">
+              <h3 class="h-card" data-i18n="sectors.s4.t">Weitere Infrastruktur</h3>
+              <p data-i18n="sectors.s4.d">Gas-, Drainage- und industrielle Leitungstrassen</p>
+            </div>
           </article>
         </div>
       </div>
@@ -320,7 +438,7 @@
               <h3 data-i18n="partners.p1.t">Anwender &amp; Pilotpartner</h3>
               <p data-i18n="partners.p1.d">Baustellenanforderungen und Einsatzbedingungen gemeinsam mit Anwendern validieren.</p>
             </div>
-            <a class="btn btn--primary btn--sm" href="kontakt.html">
+            <a class="btn btn--primary btn--sm" href="kontakt.html?type=pilot">
               <span data-i18n="partners.p1.cta">Als Pilotpartner melden</span>
               <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
@@ -331,7 +449,7 @@
               <h3 data-i18n="partners.p2.t">Entwicklungspartner</h3>
               <p data-i18n="partners.p2.d">Maschinenbau, Komponenten und Prototyp gemeinsam entwickeln und validieren.</p>
             </div>
-            <a class="btn btn--primary btn--sm" href="kontakt.html">
+            <a class="btn btn--primary btn--sm" href="kontakt.html?type=entwicklung">
               <span data-i18n="partners.p2.cta">Als Entwicklungspartner melden</span>
               <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
@@ -341,7 +459,7 @@
     </section>
 
     <!-- Closing CTA -->
-    <section class="section section--white cta-band">
+    <section class="section cta-band">
       <div class="container" data-reveal>
         <h2 class="h-section" data-i18n="band.cta.title">Sie haben eine Baustelle, die unser Verfahren brauchen könnte?</h2>
         <div class="cta-band__actions">
@@ -349,7 +467,7 @@
             <span data-i18n="band.contact.cta">Kontaktaufnahme</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se">
+          <a class="btn btn--ghost" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se" data-i18n-mailto="mailto.subject.machine">
             <span data-i18n="contact.email.write">E-Mail schreiben</span>
             <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
@@ -397,7 +515,7 @@
       </div>
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> <span data-i18n="footer.rights">Ingenieurbüro-Auner GmbH</span></p>
-        <nav aria-label="Rechtliches">
+        <nav aria-label="Rechtliches" data-i18n-aria="footer.legal">
           <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
           <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
         </nav>

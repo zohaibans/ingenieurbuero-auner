@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingenieurbüro Auner · Grabenfräsen für den Netzausbau — Variante B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+  /* ============ Variante B — „Showroom“ (BMW CI) ============
+     Dunkler Showroom, weiße contentflächen. Light 300 UPPERCASE
+     für Displays, 900 für Navigation. 0 px Radius. Ein Blau,
+     nur für Interaktion. Tiefe durch Hell/Dunkel-Rhythmus. */
+  :root {
+    --white: #ffffff;
+    --ink: #262626;
+    --meta: #757575;
+    --silver: #bbbbbb;
+    --blue: #1c69d4;
+    --blue-focus: #0653b6;
+    --floor: #f5f5f5;
+    --font: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--white); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--blue-focus); outline-offset: 2px; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Navigation ---------- */
+  .nav { background: var(--ink); position: sticky; top: 0; z-index: 20; }
+  .nav__row { display: flex; align-items: center; height: 76px; gap: 40px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+  .brand img { width: 34px; height: 34px; }
+  .brand b { font-size: 17px; font-weight: 900; letter-spacing: 0.01em; }
+  .brand small { display: block; font-size: 11px; font-weight: 400; color: var(--silver); letter-spacing: 0.08em; }
+  .nav__links { display: flex; gap: 28px; margin-left: auto; }
+  .nav__links a { font-size: 15px; font-weight: 900; color: #fff; letter-spacing: 0.01em; padding: 6px 0; border-bottom: 3px solid transparent; }
+  .nav__links a:hover { border-bottom-color: #fff; }
+  .nav__links a[aria-current="page"] { border-bottom-color: var(--blue); }
+  .lang { display: flex; gap: 2px; }
+  .lang button {
+    font-family: var(--font); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    background: transparent; color: var(--silver); border: 0; padding: 8px 10px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+  .lang button:hover { color: #fff; }
+  .lang button[aria-pressed="true"]:hover { color: var(--ink); }
+
+  /* ---------- Typo ---------- */
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); margin-bottom: 20px; }
+  .display {
+    font-size: clamp(40px, 5.4vw, 62px); font-weight: 300; line-height: 1.22;
+    text-transform: uppercase; letter-spacing: 0.01em;
+  }
+  .h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 300; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.01em; }
+  .h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .lead { font-size: 17px; color: var(--meta); max-width: 56ch; }
+  .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--meta); }
+
+  /* ---------- Buttons (eckig, weiße Unterkante auf Dunkel) ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; border: 0; border-radius: 0;
+  }
+  .btn--light { background: #fff; color: var(--ink); }
+  .btn--light:hover { background: #e6e6e6; }
+  .btn--blue { background: var(--blue); color: #fff; }
+  .btn--blue:hover { background: var(--blue-focus); }
+  .btn--ghost-dark { background: transparent; color: #fff; box-shadow: inset 0 -2px 0 #fff; }
+  .btn--ghost-dark:hover { box-shadow: inset 0 -2px 0 var(--blue); color: #fff; }
+  .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900; color: var(--blue); }
+  .link-arrow:hover { color: var(--blue-focus); }
+  .link-arrow svg { transition: transform .15s ease; }
+  .link-arrow:hover svg { transform: translateX(4px); }
+
+  /* ---------- Hero (dunkler Showroom) ---------- */
+  .hero { background: var(--ink); color: #fff; padding: 96px 0 88px; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+  .hero .eyebrow { color: var(--silver); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .hero__status { display: flex; gap: 20px; margin-top: 32px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); }
+  .hero__status span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero__status i { width: 8px; height: 8px; background: var(--blue); flex: none; }
+  .hero__status i.o { background: var(--silver); }
+
+  /* Maschine auf dem Showroom-Podest */
+  .stage { background: var(--floor); padding: 40px; position: relative; }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--ink); }
+  .stage img { width: 100%; height: auto; mix-blend-mode: multiply; }
+  .stage__meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meta); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 88px 0; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
+  .section-head .lead { margin-top: 14px; }
+  .dark { background: var(--ink); color: #fff; }
+  .dark .h2 { color: #fff; }
+  .dark .lead { color: var(--silver); }
+  .dark .num { color: var(--silver); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .cards--4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border-top: 1px solid var(--silver); padding-top: 20px; }
+  .dark .card { border-top-color: #4d4d4d; }
+  .card .num { display: block; margin-bottom: 40px; }
+  .card h3 { margin-bottom: 10px; }
+  .card p { font-size: 15px; color: var(--meta); line-height: 1.45; }
+  .dark .card p { color: var(--silver); }
+  .card--hover { transition: transform .2s ease; }
+  .card--hover:hover { transform: translateY(-4px); }
+
+  /* Kennzahlen */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .metric b { display: block; font-size: clamp(44px, 4.6vw, 64px); font-weight: 300; line-height: 1; }
+  .metric span { display: block; margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); }
+
+  /* Branchen */
+  .rows { border-top: 1px solid #d9d9d9; }
+  .row { display: grid; grid-template-columns: 80px 1fr 1.1fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid #d9d9d9; align-items: baseline; }
+  .row:hover { background: var(--floor); }
+  .row h3 { font-size: 19px; font-weight: 700; }
+  .row p { font-size: 15px; color: var(--meta); }
+
+  /* Ablauf */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .step { border-top: 3px solid #fff; padding-top: 20px; }
+  .step .num { display: block; margin-bottom: 12px; }
+  .step h3 { margin-bottom: 10px; }
+  .step p { font-size: 15px; color: var(--silver); line-height: 1.45; }
+
+  /* Team */
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .person img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .person b { display: block; margin-top: 16px; font-size: 18px; font-weight: 700; }
+  .person span { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); }
+
+  /* Partner */
+  .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .partner { background: var(--floor); padding: 40px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .partner h3 { font-size: 22px; }
+  .partner p { font-size: 15px; color: var(--meta); }
+  .partner .btn { margin-top: auto; }
+
+  /* CTA + Footer */
+  .cta { background: var(--ink); color: #fff; padding: 104px 0; }
+  .cta .h2 { max-width: 24ch; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  .footer { background: var(--ink); color: var(--silver); padding: 64px 0 32px; font-size: 14.5px; }
+  .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+  .footer h4 { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 10px; }
+  .footer a:hover { color: #fff; text-decoration: underline; }
+  .footer .brand b { color: #fff; }
+  .footer__bottom { border-top: 1px solid #4d4d4d; margin-top: 48px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8d8d8d; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) {
+    .hero__grid { grid-template-columns: 1fr; gap: 48px; }
+    .cards, .cards--4 { grid-template-columns: repeat(2, 1fr); }
+    .metrics, .steps { grid-template-columns: repeat(2, 1fr); }
+    .team, .partners { grid-template-columns: 1fr 1fr; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav__links { display: none; }
+    .cards, .cards--4, .metrics, .steps, .team, .partners { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 48px 1fr; }
+    .row p { grid-column: 2; }
+    .footer__grid { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .stage { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="brand" href="index.html">
+      <img src="../../assets/img/emblem.png" alt="" width="34" height="34">
+      <span><b>Ingenieurbüro Auner</b><small>Maschinenbau · NRW</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <a href="index.html" aria-current="page" data-en="Home">Start</a>
+      <a href="leistungen.html" data-en="Services">Leistungen</a>
+      <a href="maschine.html" data-en="Machine">Maschine</a>
+      <a href="team.html" data-en="Team">Team</a>
+      <a href="kontakt.html" data-en="Contact">Kontakt</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache wechseln">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow" data-en="Mechanical engineering from NRW">Maschinenbau aus NRW</p>
+        <h1 class="display">
+          <span style="display:block" data-en="We don’t dig —">Wir schaufeln nicht –</span>
+          <span style="display:block;color:#fff" data-en="we mill.">wir fräsen.</span>
+        </h1>
+        <p class="lead" style="margin-top:24px;color:var(--silver)" data-en="We develop trench milling machines for energy and utility grid expansion.">Wir entwickeln Grabenfräsen für den Energie- und Versorgungsnetzausbau.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="leistungen.html"><span data-en="Explore services">Leistungen entdecken</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost-dark" href="maschine.html"><span data-en="See the machine">Die Maschine ansehen</span></a>
+        </div>
+        <div class="hero__status">
+          <span><i aria-hidden="true"></i><span data-en="In development">In Entwicklung</span></span>
+          <span><i class="o" aria-hidden="true"></i><span data-en="No prototype yet">Noch kein Prototyp</span></span>
+        </div>
+      </div>
+      <figure>
+        <div class="stage">
+          <img src="../../assets/img/fraese.webp" alt="3D-Studie der Fräsmaschine mit Fräs-, Aufnahme-, Förder- und Antriebsmodul" width="1342" height="738">
+        </div>
+        <figcaption class="stage__meta">
+          <span>3D-Studie der Grabenfräse</span>
+          <span>IBA-01 · Konzeptstudie</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Kennzahlen -->
+  <section>
+    <div class="container">
+      <div class="metrics">
+        <div class="metric"><b>4</b><span data-en="Modules in one pass">Module in einem Arbeitsgang</span></div>
+        <div class="metric"><b>4</b><span data-en="Application fields in grid expansion">Einsatzbereiche im Netzausbau</span></div>
+        <div class="metric"><b>3</b><span data-en="People in the core team">Köpfe im Kernteam</span></div>
+        <div class="metric"><b>1</b><span data-en="Prototype as next milestone">Prototyp als nächster Meilenstein</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <section class="dark">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="color:var(--silver)" data-en="Services">Leistungen</p>
+          <h2 class="h2" data-en="Special machinery development">Entwicklung von Spezialmaschinen</h2>
+          <p class="lead" data-en="From concept study to validation: we develop machines that make construction processes in energy and utility grid expansion more productive.">Von der Konzeptstudie bis zur Validierung: Wir entwickeln Maschinen, die Bauprozesse im Energie- und Versorgungsnetzausbau leistungsfähiger machen.</p>
+        </div>
+        <a class="link-arrow" href="leistungen.html"><span data-en="All services">Alle Leistungen ansehen</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="cards">
+        <article class="card card--hover"><span class="num">01</span><h3 class="h3" data-en="Special machinery development">Spezialmaschinenentwicklung</h3><p data-en="Concept and overall design of special machinery for civil engineering.">Konzept und Gesamtauslegung von Spezialmaschinen für den Tiefbau.</p></article>
+        <article class="card card--hover"><span class="num">02</span><h3 class="h3" data-en="Engineering &amp; CAD">Konstruktion &amp; CAD</h3><p data-en="Modular design of the milling, pick-up, conveying and drive module.">Modulare Auslegung von Fräs-, Aufnahme-, Förder- und Antriebsmodul.</p></article>
+        <article class="card card--hover"><span class="num">03</span><h3 class="h3" data-en="Partners &amp; application">Partner &amp; Anwendung</h3><p data-en="Joint validation with users and development partners.">Gemeinsame Validierung mit Anwendern und Entwicklungspartnern.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Die Maschine -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="The machine">Die Maschine</p>
+          <h2 class="h2" data-en="Four modules. One pass.">Vier Module. Ein Arbeitsgang.</h2>
+          <p class="lead" data-en="The machine is in development. Four modules are to combine soil removal and material transport in one continuous pass.">Die Maschine ist in Entwicklung. Vier Module sollen Bodenabtrag und Materialtransport in einem kontinuierlichen Arbeitsgang bündeln.</p>
+        </div>
+        <a class="link-arrow" href="maschine.html"><span data-en="To the machine">Zur Maschine</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="cards cards--4">
+        <article class="card"><span class="num">01</span><h3 class="h3" data-en="Milling module">Fräsmodul</h3><p data-en="Two arms, counter-rotating milling heads">Zwei Arme, gegenläufige Fräsköpfe</p></article>
+        <article class="card"><span class="num">02</span><h3 class="h3" data-en="Pick-up module">Aufnahmemodul</h3><p data-en="Takes up the loosened material">Nimmt das gelöste Material auf</p></article>
+        <article class="card"><span class="num">03</span><h3 class="h3" data-en="Conveying module">Fördermodul</h3><p data-en="Continuous discharge, both sides">Kontinuierlicher Austrag, beidseitig</p></article>
+        <article class="card"><span class="num">04</span><h3 class="h3" data-en="Drive module">Antriebsmodul</h3><p data-en="Power, hydraulics, control">Energie, Hydraulik, Steuerung</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Einsatzbereiche -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="rows">
+        <div class="row"><span class="num">01</span><h3 data-en="Power lines">Stromtrassen</h3><p data-en="Underground cables and power transmission">Erdkabel und Energieübertragung</p></div>
+        <div class="row"><span class="num">02</span><h3 data-en="Hydrogen &amp; district heating">Wasserstoff &amp; Fernwärme</h3><p data-en="New pipeline networks of the energy transition">Neue Leitungsnetze der Energiewende</p></div>
+        <div class="row"><span class="num">03</span><h3 data-en="Water &amp; wastewater">Wasser &amp; Abwasser</h3><p data-en="Large-format utility trenches">Großformatige Versorgungsgräben</p></div>
+        <div class="row"><span class="num">04</span><h3 data-en="Further infrastructure">Weitere Infrastruktur</h3><p data-en="Gas, drainage and industrial pipeline routes">Gas-, Drainage- und industrielle Leitungstrassen</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arbeitsweise -->
+  <section class="dark">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="color:var(--silver)" data-en="From draft to site">Vom Entwurf zur Baustelle</p>
+          <h2 class="h2" data-en="How we develop">So entwickeln wir</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">SCHRITT 01</span><h3 class="h3" data-en="Understand requirements">Anforderungen verstehen</h3><p data-en="Together with users from construction and special civil engineering we clarify operating conditions and site requirements.">Gemeinsam mit Anwendern aus Bau und Spezialtiefbau klären wir Einsatzbedingungen und Baustellenanforderungen.</p></div>
+        <div class="step"><span class="num">SCHRITT 02</span><h3 class="h3" data-en="Concept &amp; engineering">Konzept &amp; Konstruktion</h3><p data-en="Design of the modules, hydraulics and control: modular and remotely operable.">Auslegung der Module, der Hydraulik und der Steuerung: modular und fernsteuerbar.</p></div>
+        <div class="step"><span class="num">SCHRITT 03</span><h3 class="h3" data-en="Prototype &amp; manufacturing">Prototyp &amp; Fertigung</h3><p data-en="Component selection, procurement and assembly of the prototype with our manufacturing partners.">Komponentenauswahl, Beschaffung und Aufbau des Prototyps mit unseren Fertigungspartnern.</p></div>
+        <div class="step"><span class="num">SCHRITT 04</span><h3 class="h3" data-en="Validation &amp; support">Validierung &amp; Begleitung</h3><p data-en="Field testing of excavation output, energy consumption, reliability and occupational safety.">Erprobung von Aushubleistung, Energieverbrauch, Zuverlässigkeit und Arbeitssicherheit auf der Baustelle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-en="Team">Team</p>
+          <h2 class="h2" data-en="Who stands behind the trench miller">Wer hinter der Grabenfräse steht</h2>
+          <p class="lead" data-en="Management, purchasing and engineering develop the trench milling machine together.">Geschäftsführung, Einkauf und Technik entwickeln die Grabenfräse gemeinsam.</p>
+        </div>
+        <a class="link-arrow" href="team.html"><span data-en="Meet the team">Team kennenlernen</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="team">
+        <article class="person"><img src="../../assets/img/marcus.webp" alt="Marcus Auner" width="339" height="453" loading="lazy"><b>Marcus Auner</b><span data-en="Management">Geschäftsführung</span></article>
+        <article class="person"><img src="../../assets/img/klaus.webp" alt="Klaus Auner" width="385" height="513" loading="lazy"><b>Klaus Auner</b><span data-en="Purchasing">Einkauf</span></article>
+        <article class="person"><img src="../../assets/img/jan.webp" alt="Jan Hönninger" width="481" height="642" loading="lazy"><b>Jan Hönninger</b><span data-en="Technical director">Technischer Leiter</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="partners">
+        <article class="partner">
+          <span class="num">01</span>
+          <h3 class="h3" data-en="Users &amp; pilot partners">Anwender &amp; Pilotpartner</h3>
+          <p data-en="Validate site requirements and operating conditions together with users.">Baustellenanforderungen und Einsatzbedingungen gemeinsam mit Anwendern validieren.</p>
+          <a class="btn btn--blue" href="kontakt.html"><span data-en="Register as pilot partner">Als Pilotpartner melden</span></a>
+        </article>
+        <article class="partner">
+          <span class="num">02</span>
+          <h3 class="h3" data-en="Development partners">Entwicklungspartner</h3>
+          <p data-en="Develop and validate mechanical engineering, components and prototype together.">Maschinenbau, Komponenten und Prototyp gemeinsam entwickeln und validieren.</p>
+          <a class="btn btn--blue" href="kontakt.html"><span data-en="Register as development partner">Als Entwicklungspartner melden</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2 class="h2" data-en="Got a site that could use our method?">Sie haben eine Baustelle, die unser Verfahren brauchen könnte?</h2>
+      <div class="cta__actions">
+        <a class="btn btn--light" href="kontakt.html"><span data-en="Get in touch">Kontaktaufnahme</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost-dark" href="mailto:info@ingenieurbuero-auner.com?subject=Anfrage%20zur%20Grabenfr%C3%A4se"><span data-en="Write an email">E-Mail schreiben</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="../../assets/img/emblem.png" alt="" width="34" height="34">
+          <span><b>Ingenieurbüro Auner</b><small>Maschinenbau · NRW</small></span>
+        </a>
+        <p style="margin-top:16px" data-en="We don’t dig — we mill.">Wir schaufeln nicht – wir fräsen.</p>
+      </div>
+      <div>
+        <h4 data-en="Pages">Seiten</h4>
+        <ul>
+          <li><a href="index.html" data-en="Home">Start</a></li>
+          <li><a href="leistungen.html" data-en="Services">Leistungen</a></li>
+          <li><a href="maschine.html" data-en="Machine">Maschine</a></li>
+          <li><a href="team.html" data-en="Team">Team</a></li>
+          <li><a href="kontakt.html" data-en="Contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Legal">Rechtliches</h4>
+        <ul>
+          <li><a href="impressum.html" data-en="Imprint">Impressum</a></li>
+          <li><a href="datenschutz.html" data-en="Privacy">Datenschutz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Contact">Kontakt</h4>
+        <ul>
+          <li><a href="mailto:info@ingenieurbuero-auner.com">info@ingenieurbuero-auner.com</a></li>
+          <li><a href="tel:+49176775990">0176 618 77 599</a></li>
+          <li>Ingenieurbüro-Auner GmbH<br>Tulpenweg 12<br>41366 Schwalmtal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Ingenieurbüro-Auner GmbH</span>
+      <span>Mockup · Variante B · „Showroom“</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var langBtns = document.querySelectorAll('[data-lang]');
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (!el.dataset.de) el.dataset.de = el.textContent;
+      el.textContent = lang === 'en' ? el.dataset.en : el.dataset.de;
+    });
+    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+  }
+  langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+</script>
+</body>
+</html>
