@@ -200,8 +200,8 @@ body.theme-showroom {
   font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   color: #262626;
 }
-.theme-showroom .p-charcoal { background: #262626; color: #ffffff; }
-.theme-showroom .p-deep     { background: #1a1a1a; color: #ffffff; }
+.theme-showroom .p-charcoal { background: #333333; color: #ffffff; }
+.theme-showroom .p-deep     { background: #2b2b2b; color: #ffffff; }
 .theme-showroom .p-white    { background: #ffffff; color: #262626; }
 .theme-showroom .p-floor    { background: #f5f5f5; color: #262626; }
 
@@ -302,18 +302,24 @@ body.theme-showroom {
 .sh-steps li::before { content: "0" counter(st); display: block; font-size: 2.35mm; font-weight: 700; letter-spacing: 0.1em; color: #1c69d4; margin-bottom: 0.8mm; }
 
 .sh-status { display: flex; flex-wrap: wrap; gap: 3.5mm; font-size: 2.35mm; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #bbbbbb; }
+.p-floor .sh-status, .p-white .sh-status { color: #555555; }
 .sh-status span { display: inline-flex; align-items: center; gap: 1.5mm; }
 .sh-status i { width: 2mm; height: 2mm; background: #1c69d4; display: inline-block; }
 .sh-status i.o { background: #bbbbbb; }
+.p-floor .sh-status i.o, .p-white .sh-status i.o { background: #757575; }
 
 .sh-cta-box { background: #1c69d4; color: #ffffff; padding: 3mm 3.6mm; margin-top: auto; }
 .sh-cta-box small { display: block; font-size: 2.2mm; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.8mm; }
 .sh-cta-box strong { font-size: 3.6mm; font-weight: 700; word-break: break-all; }
 
 .sh-email { font-size: 4.2mm; font-weight: 700; color: #7eb2ff; margin: 0; word-break: break-all; }
+.p-floor .sh-email, .p-white .sh-email { color: #1c69d4; }
 .sh-contact { display: flex; flex-direction: column; gap: 1.6mm; font-size: 3.1mm; color: #bbbbbb; }
+.p-floor .sh-contact, .p-white .sh-contact { color: #555555; }
 .sh-contact b { color: #ffffff; font-weight: 700; font-size: 2.4mm; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 1.5mm; }
+.p-floor .sh-contact b, .p-white .sh-contact b { color: #262626; }
 .theme-showroom .footer-note { border-top: 0.3mm solid #4d4d4d; color: #8d8d8d; font-size: 2.2mm; letter-spacing: 0.06em; text-transform: uppercase; }
+.theme-showroom .p-floor .footer-note, .theme-showroom .p-white .footer-note { border-top-color: #d9d9d9; color: #757575; }
 
 
 /* ==========================================================================
@@ -334,7 +340,7 @@ body.theme-blueprint {
 }
 .theme-blueprint .p-white { background: #FFFFFF; color: #0F172A; }
 .theme-blueprint .p-paper { background: #F4F6F9; color: #0F172A; }
-.theme-blueprint .p-navy  { background: #0F172A; color: #F8FAFC; }
+.theme-blueprint .p-navy  { background: #223249; color: #F8FAFC; }
 
 .theme-blueprint .brand__name { font-weight: 700; letter-spacing: -0.01em; }
 .theme-blueprint .brand__name small { font-family: "IBM Plex Mono", monospace; font-weight: 400; color: #475569; }
@@ -508,8 +514,8 @@ body.theme-industrial {
   font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   color: #F4F4F8;
 }
-.theme-industrial .p-obs  { background: #09090B; color: #F4F4F8; }
-.theme-industrial .p-dark { background: #121216; color: #F4F4F8; }
+.theme-industrial .p-obs  { background: #25252B; color: #F4F4F8; }
+.theme-industrial .p-dark { background: #2E2E36; color: #F4F4F8; }
 
 /* Subtle industrial diagonal amber trim along top of cover & back */
 .ind-trim {
@@ -520,8 +526,8 @@ body.theme-industrial {
     -45deg,
     #F59E0B 0,
     #F59E0B 2.2mm,
-    #09090B 2.2mm,
-    #09090B 4.4mm
+    #25252B 2.2mm,
+    #25252B 4.4mm
   );
   z-index: 4;
 }
@@ -561,8 +567,8 @@ body.theme-industrial {
 
 /* Industrial dark machine plate */
 .ind-plate {
-  border: 0.35mm solid rgba(245, 158, 11, 0.5);
-  background: #141418;
+  border: 0.35mm solid rgba(245, 158, 11, 0.55);
+  background: #2C2C34;
   padding: 1.8mm;
 }
 .ind-plate__meta {
@@ -588,9 +594,9 @@ body.theme-industrial {
 .ind-mods { display: flex; flex-direction: column; gap: 2.8mm; }
 .ind-mod {
   position: relative;
-  border: 0.3mm solid rgba(244, 244, 248, 0.16);
+  border: 0.3mm solid rgba(244, 244, 248, 0.2);
   border-left: 0.9mm solid #F59E0B;
-  background: #141418;
+  background: #2C2C34;
   padding: 2.8mm 13mm 2.8mm 3.4mm;
   overflow: hidden;
 }
@@ -601,7 +607,7 @@ body.theme-industrial {
   transform: translateY(-50%);
   font-size: 11mm;
   font-weight: 900;
-  color: rgba(245, 158, 11, 0.12);
+  color: rgba(245, 158, 11, 0.16);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -611,8 +617,8 @@ body.theme-industrial {
 /* Industrial KPI strip */
 .ind-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
 .ind-metric {
-  background: #09090B;
-  border: 0.3mm solid rgba(244, 244, 248, 0.14);
+  background: #2E2E36;
+  border: 0.3mm solid rgba(244, 244, 248, 0.18);
   padding: 2.8mm 3mm;
 }
 .ind-metric b { display: block; font-size: 11mm; font-weight: 900; line-height: 1; color: #F59E0B; font-variant-numeric: tabular-nums; }

@@ -216,7 +216,7 @@ def build_showroom(c: dict) -> str:
     <div class="fold fold--b fold--200"></div>
     <div class="panels">
 
-      <article class="panel panel--100 p-charcoal">
+      <article class="panel panel--100 p-floor">
         <span class="panel-tag screen-only">{c['p6']}</span>
         <span class="sheet-tag screen-only">{c['s1']}</span>
         <div class="brand">
@@ -274,7 +274,7 @@ def build_showroom(c: dict) -> str:
         <p class="eyebrow" style="margin-top:auto; font-size:2.15mm;">{c['status_line']}</p>
       </article>
 
-      <article class="panel panel--100 p-deep">
+      <article class="panel panel--100 p-white">
         <span class="panel-tag screen-only">P4</span>
         <p class="eyebrow">{c['eyebrow_why']}</p>
         <h2 class="h2">{c['h_why']}</h2>
