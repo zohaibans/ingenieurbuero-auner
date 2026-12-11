@@ -42,15 +42,86 @@
     });
   }
 
-  /* ---------- Active nav link ---------- */
+  /* ---------- Active nav link (ignores ?lang / ?theme query params) ---------- */
   var page = (location.pathname.split("/").pop() || "index.html");
   if (page.indexOf(".") === -1) page = "index.html"; /* directory URLs */
   document.querySelectorAll(".nav__link").forEach(function (a) {
-    var href = a.getAttribute("href");
-    if (href === page || (page === "index.html" && (href === "./" || href === "."))) {
+    var raw = (a.getAttribute("href") || "").split("?")[0].split("#")[0];
+    var target = raw.split("/").pop() || "index.html";
+    if (target === page || (page === "index.html" && (raw === "./" || raw === "."))) {
       a.setAttribute("aria-current", "page");
     }
   });
+
+  /* ---------- Theme switcher (showroom | blueprint | industrial) ---------- */
+  var THEME_KEY = "auner-theme";
+  var THEMES = {
+    showroom: "#262626",
+    blueprint: "#F8FAFC",
+    industrial: "#09090B"
+  };
+  var currentTheme = "showroom";
+
+  function propagateTheme(theme) {
+    if (typeof URL === "undefined") return;
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var raw = a.getAttribute("href");
+      if (!raw || raw.charAt(0) === "#") return;
+      if (/^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (e) { return; }
+      var isPage = /\.html(\?|#|$)/i.test(u.pathname);
+      if (!isPage || u.origin !== location.origin) return;
+      if (theme !== "showroom") u.searchParams.set("theme", theme);
+      else u.searchParams.delete("theme");
+      a.href = u.href;
+    });
+  }
+
+  function applyTheme(theme) {
+    currentTheme = Object.prototype.hasOwnProperty.call(THEMES, theme) ? theme : "showroom";
+    if (currentTheme === "showroom") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", currentTheme);
+    }
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", THEMES[currentTheme]);
+
+    document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+      if (btn.classList.contains("theme-switch__btn")) {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-theme-set") === currentTheme));
+      }
+    });
+    document.querySelectorAll("[data-flyer-theme]").forEach(function (card) {
+      card.classList.toggle("is-active-theme", card.getAttribute("data-flyer-theme") === currentTheme);
+    });
+
+    propagateTheme(currentTheme);
+    try { localStorage.setItem(THEME_KEY, currentTheme); } catch (e) { /* private mode */ }
+  }
+
+  (function initTheme() {
+    var fromUrl = null;
+    try { fromUrl = new URLSearchParams(window.location.search).get("theme"); } catch (e) { /* ignore */ }
+    if (fromUrl && Object.prototype.hasOwnProperty.call(THEMES, fromUrl)) {
+      applyTheme(fromUrl);
+    } else {
+      var stored = null;
+      try { stored = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+      applyTheme(stored && Object.prototype.hasOwnProperty.call(THEMES, stored) ? stored : "showroom");
+    }
+
+    document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyTheme(btn.getAttribute("data-theme-set"));
+      });
+    });
+
+    document.addEventListener("auner:lang", function () {
+      propagateTheme(currentTheme);
+    });
+  })();
 
   /* ---------- Scroll reveals with stagger ---------- */
   var revealEls = document.querySelectorAll("[data-reveal]");

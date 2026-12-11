@@ -255,7 +255,27 @@
       "footer.back": "Zurück zur Startseite",
 
       "legal.note": "Hinweis: Rechtliche Angaben wie Impressum und Datenschutzerklärung sind nur auf Deutsch verfügbar.",
-      "legal.back": "Zurück zur Startseite"
+      "legal.back": "Zurück zur Startseite",
+
+      "theme.aria": "Design-Theme wählen",
+      "theme.label": "Design-Theme",
+      "theme.showroom": "Showroom",
+      "theme.blueprint": "Prüfprotokoll",
+      "theme.industrial": "Teststrecke",
+
+      "flyers.eyebrow": "Drucksachen & PDF",
+      "flyers.title": "Flyer in drei Designsprachen",
+      "flyers.sub": "Drei unterschiedlich gestaltete A4-Z-Falz-Flyer, passend zu den Website-Themes — druckfertig als 2-seitiges PDF zum Teilen oder Auslegen.",
+      "flyers.active": "Aktives Theme",
+      "flyers.showroom.t": "Showroom",
+      "flyers.showroom.d": "Dunkle Bühne, Weißflächen, DM Sans Light UPPERCASE und klares Blau — passend zum Haupt-Design.",
+      "flyers.blueprint.t": "Prüfprotokoll",
+      "flyers.blueprint.d": "Helles technisches Datenblatt mit CAD-Raster, IBM Plex Sans/Mono, Spezifikationstabelle und 0-px-Kanten.",
+      "flyers.industrial.t": "Teststrecke",
+      "flyers.industrial.d": "Durchgehend dunkles Obsidian-Layout mit starker Typografie, Signal-Amber und hohem Kontrast.",
+      "flyers.dl.de": "PDF (DE)",
+      "flyers.dl.en": "PDF (EN)",
+      "flyers.preview": "Theme testen"
     },
 
     en: {
@@ -506,7 +526,27 @@
       "footer.back": "Back to home",
 
       "legal.note": "Note: legal information such as the imprint and privacy policy is available in German only.",
-      "legal.back": "Back to home"
+      "legal.back": "Back to home",
+
+      "theme.aria": "Choose design theme",
+      "theme.label": "Design theme",
+      "theme.showroom": "Showroom",
+      "theme.blueprint": "Blueprint",
+      "theme.industrial": "Industrial",
+
+      "flyers.eyebrow": "Print & PDF",
+      "flyers.title": "Flyers in three design languages",
+      "flyers.sub": "Three distinctly styled A4 Z-fold flyers matching the website themes — print-ready 2-page PDFs ready to share or hand out.",
+      "flyers.active": "Active theme",
+      "flyers.showroom.t": "Showroom",
+      "flyers.showroom.d": "Dark charcoal stage, crisp white surfaces, DM Sans Light UPPERCASE, and clean interaction blue — matching the main site.",
+      "flyers.blueprint.t": "Blueprint",
+      "flyers.blueprint.d": "Bright technical specification sheet with CAD grid, IBM Plex Sans/Mono, tabular module spec, and sharp 0 px geometry.",
+      "flyers.industrial.t": "Industrial",
+      "flyers.industrial.d": "Full-dark obsidian editorial layout with bold uppercase typography, high-visibility signal amber, and high contrast.",
+      "flyers.dl.de": "PDF (DE)",
+      "flyers.dl.en": "PDF (EN)",
+      "flyers.preview": "Try theme"
     }
   };
 

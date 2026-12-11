@@ -4,7 +4,10 @@ Zwei druckfertige HTML-Dateien, Gestaltung wie die Website (Ink `#0F172A`, Stahl
 
 | Datei | Inhalt | Umfang |
 |---|---|---|
-| `flyer-a4-z-falz.html` / `flyer-a4-z-falz-en.html` | Kurz-Flyer (DE / EN): Maschine, Kennzahlen, Workflow, Ziele, Kontakt | 6 Panel, 1 Blatt |
+| `flyer-showroom-de.html` / `flyer-showroom-en.html` | **Theme 1: Showroom** (DE / EN) — BMW CI2020 Gallery: DM Sans Light UPPERCASE, `#262626` / `#ffffff` / `#1c69d4`, Podest | 6 Panel, 1 Blatt |
+| `flyer-blueprint-de.html` / `flyer-blueprint-en.html` | **Theme 2: Prüfprotokoll / Blueprint** (DE / EN) — CAD-Datenblatt: IBM Plex Sans/Mono, helles CAD-Raster, Spezifikationstabelle, `#0F62FE` / `#D97706` | 6 Panel, 1 Blatt |
+| `flyer-industrial-de.html` / `flyer-industrial-en.html` | **Theme 3: Teststrecke / Industrial** (DE / EN) — Obsidian Dark Editorial: DM Sans 900 UPPERCASE + Mono, `#09090B` / Signal-Amber `#F59E0B` | 6 Panel, 1 Blatt |
+| `flyer-a4-z-falz.html` / `flyer-a4-z-falz-en.html` | Klassischer Kurz-Flyer (DE / EN): Maschine, Kennzahlen, Workflow, Ziele, Kontakt | 6 Panel, 1 Blatt |
 | `broschuere-a4-z-falz.html` / `broschuere-a4-z-falz-en.html` | Broschüre (DE / EN): Leistungen, Maschine, Team, Firmenprofil, Partner, Kontakt | 6 Panel, 1 Blatt |
 | `partner-flyer-a4-z-falz.html` / `partner-flyer-a4-z-falz-en.html` | Partner-Pitch (DE / EN): Problem, Lösung, zwei Partner-Wege, Ablauf, Kontakt | 6 Panel, 1 Blatt |
 

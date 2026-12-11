@@ -1,0 +1,692 @@
+/* ==========================================================================
+   Ingenieurbüro Auner · Themed Print System (A4 Landscape Z-Fold, 297×210 mm)
+   Three distinct design languages matching the website themes:
+     1. body.theme-showroom   (BMW CI2020 Gallery: DM Sans Light UPPERCASE, #262626 / #ffffff / #1c69d4)
+     2. body.theme-blueprint  (CAD Datasheet: IBM Plex Sans/Mono, #F8FAFC grid / #0F172A / #0F62FE / #D97706)
+     3. body.theme-industrial (Dark Editorial: DM Sans 900 UPPERCASE + Mono, #09090B / #F59E0B)
+   ========================================================================== */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/ibm-plex-sans-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #141414;
+  padding: 10mm 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Screen preview banner ---------- */
+.screen-only { display: block; }
+.screen-banner {
+  width: 297mm;
+  margin: 0 auto 6mm;
+  padding: 4mm 6mm;
+  background: #222;
+  color: #e5e5e5;
+  border: 0.3mm solid #444;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-size: 3.1mm;
+  line-height: 1.5;
+}
+.screen-banner strong { color: #fff; }
+.screen-banner .mono { font-family: "IBM Plex Mono", monospace; color: #7eb2ff; }
+
+/* ---------- A4 Landscape Sheet (297 x 210 mm, Z-Fold 100|100|97) ---------- */
+.sheet {
+  width: 297mm;
+  height: 210mm;
+  margin: 0 auto 10mm;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6mm 18mm rgba(0, 0, 0, 0.5);
+  page-break-after: always;
+}
+.sheet:last-child { page-break-after: auto; }
+.panels { display: flex; width: 100%; height: 100%; }
+.panel {
+  position: relative;
+  height: 100%;
+  padding: 10.5mm 8.5mm 9.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 3.6mm;
+  overflow: hidden;
+}
+.panel--100 { width: 100mm; flex: 0 0 100mm; }
+.panel--97  { width: 97mm;  flex: 0 0 97mm; }
+
+/* Fold marks */
+.fold {
+  position: absolute;
+  top: 0;
+  height: 4.5mm;
+  border-left: 0.35mm dashed rgba(148, 163, 184, 0.65);
+  z-index: 8;
+  pointer-events: none;
+}
+.fold--b { top: auto; bottom: 0; }
+.fold--100 { left: 100mm; }
+.fold--200 { left: 200mm; }
+.fold__label {
+  position: absolute;
+  top: 0.5mm;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.9mm;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.85);
+  white-space: nowrap;
+}
+
+/* Preview-only panel tags */
+.panel-tag {
+  position: absolute;
+  top: 2.2mm;
+  right: 2.8mm;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.2mm;
+  color: rgba(160, 160, 160, 0.85);
+  border: 0.25mm solid currentColor;
+  padding: 0.5mm 1.5mm;
+  z-index: 9;
+}
+.sheet-tag {
+  position: absolute;
+  bottom: 2.2mm;
+  left: 2.8mm;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.2mm;
+  color: rgba(160, 160, 160, 0.85);
+  z-index: 9;
+}
+
+/* Shared Brand */
+.brand { display: flex; align-items: center; gap: 2.8mm; }
+.brand img { width: 8.5mm; height: 8.5mm; display: block; }
+.brand__name { font-size: 4.2mm; line-height: 1.1; }
+.brand__name small {
+  display: block;
+  font-size: 2.3mm;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.7mm;
+}
+
+/* Shared Vector Machine Diagram */
+.print-diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1342 / 738;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+.print-diagram img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.print-diagram__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+.print-diagram__tag {
+  position: absolute;
+  z-index: 3;
+  padding: 0.65mm 1.35mm;
+  font-size: 1.85mm;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.print-diagram__tag span { margin-right: 0.7mm; font-variant-numeric: tabular-nums; }
+.print-diagram__tag--4 { left: 1.5%; top: 3.5%; }
+.print-diagram__tag--3 { right: 2.2%; top: 4.2%; }
+.print-diagram__tag--2 { left: 2.8%; bottom: 11%; }
+.print-diagram__tag--1 { right: 2%; bottom: 3.8%; }
+
+.footer-note {
+  margin-top: auto;
+  padding-top: 2.6mm;
+  font-size: 2.25mm;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   1. THEME SHOWROOM (BMW CI2020 Gallery)
+   DM Sans Light 300 UPPERCASE · 0px Radius · Charcoal #262626 · BMW Blue #1c69d4
+   ========================================================================== */
+body.theme-showroom {
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color: #262626;
+}
+.theme-showroom .p-charcoal { background: #262626; color: #ffffff; }
+.theme-showroom .p-deep     { background: #1a1a1a; color: #ffffff; }
+.theme-showroom .p-white    { background: #ffffff; color: #262626; }
+.theme-showroom .p-floor    { background: #f5f5f5; color: #262626; }
+
+.theme-showroom .brand__name { font-weight: 900; letter-spacing: 0.01em; }
+.theme-showroom .brand__name small { font-weight: 400; color: #bbbbbb; }
+.theme-showroom .p-white .brand__name small,
+.theme-showroom .p-floor .brand__name small { color: #757575; }
+
+.theme-showroom .eyebrow {
+  font-size: 2.6mm;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bbbbbb;
+  margin: 0;
+}
+.theme-showroom .p-white .eyebrow,
+.theme-showroom .p-floor .eyebrow { color: #757575; }
+
+.theme-showroom .h-display {
+  font-size: 11.5mm;
+  font-weight: 300;
+  line-height: 1.12;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  margin: 0;
+}
+.theme-showroom .h-display .accent { color: #7eb2ff; }
+.theme-showroom .h2 {
+  font-size: 6.4mm;
+  font-weight: 300;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  margin: 0;
+}
+.theme-showroom .h3 { font-size: 3.8mm; font-weight: 700; line-height: 1.22; margin: 0; }
+.theme-showroom .lead { font-size: 3.45mm; line-height: 1.45; color: #bbbbbb; margin: 0; }
+.theme-showroom .body { font-size: 3.15mm; line-height: 1.45; margin: 0; }
+.theme-showroom .muted { color: #757575; }
+.theme-showroom .p-charcoal .muted,
+.theme-showroom .p-deep .muted { color: #bbbbbb; }
+
+/* Showroom podium stage */
+.sh-podium {
+  background: #f5f5f5;
+  padding: 2.2mm 2.2mm 4.2mm;
+  position: relative;
+}
+.sh-podium::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2.2mm;
+  background: #1c69d4;
+}
+.sh-podium__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.2mm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #757575;
+  margin-top: 1.8mm;
+}
+.sh-podium__meta strong { color: #262626; }
+
+.theme-showroom .print-diagram__tag {
+  background: rgba(38, 38, 38, 0.94);
+  color: #ffffff;
+  border: 0.2mm solid rgba(255, 255, 255, 0.2);
+}
+.theme-showroom .print-diagram__tag span { color: #7eb2ff; }
+
+/* Showroom hairline editorial items (no boxes!) */
+.sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 4mm; margin-top: 1mm; }
+.sh-item { border-top: 0.35mm solid #bbbbbb; padding-top: 2.4mm; }
+.sh-item .num { font-size: 2.5mm; font-weight: 700; letter-spacing: 0.1em; color: #1c69d4; margin: 0 0 2.5mm; font-variant-numeric: tabular-nums; }
+.sh-item p { margin: 1mm 0 0; }
+.p-deep .sh-item, .p-charcoal .sh-item { border-top-color: #4d4d4d; }
+.p-deep .sh-item .num, .p-charcoal .sh-item .num { color: #7eb2ff; }
+
+.sh-stack { display: flex; flex-direction: column; gap: 3.5mm; }
+.sh-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.sh-metric { border-top: 0.6mm solid #1c69d4; padding-top: 2mm; }
+.sh-metric b { display: block; font-size: 11.5mm; font-weight: 300; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
+.sh-metric span { display: block; margin-top: 1.2mm; font-size: 2.45mm; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #bbbbbb; line-height: 1.3; }
+
+.sh-rows { border-top: 0.3mm solid #4d4d4d; }
+.sh-row { display: grid; grid-template-columns: 7mm 1fr; gap: 2mm; padding: 2.3mm 0; border-bottom: 0.3mm solid #4d4d4d; align-items: baseline; }
+.sh-row .num { font-size: 2.4mm; font-weight: 700; color: #7eb2ff; }
+.sh-row strong { display: block; font-size: 3.2mm; color: #ffffff; }
+.sh-row span { font-size: 2.75mm; color: #bbbbbb; }
+
+.sh-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3.4mm; counter-reset: st; }
+.sh-steps li { counter-increment: st; border-top: 0.45mm solid #262626; padding-top: 2mm; }
+.sh-steps li::before { content: "0" counter(st); display: block; font-size: 2.35mm; font-weight: 700; letter-spacing: 0.1em; color: #1c69d4; margin-bottom: 0.8mm; }
+
+.sh-status { display: flex; flex-wrap: wrap; gap: 3.5mm; font-size: 2.35mm; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #bbbbbb; }
+.sh-status span { display: inline-flex; align-items: center; gap: 1.5mm; }
+.sh-status i { width: 2mm; height: 2mm; background: #1c69d4; display: inline-block; }
+.sh-status i.o { background: #bbbbbb; }
+
+.sh-cta-box { background: #1c69d4; color: #ffffff; padding: 3mm 3.6mm; margin-top: auto; }
+.sh-cta-box small { display: block; font-size: 2.2mm; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.8mm; }
+.sh-cta-box strong { font-size: 3.6mm; font-weight: 700; word-break: break-all; }
+
+.sh-email { font-size: 4.2mm; font-weight: 700; color: #7eb2ff; margin: 0; word-break: break-all; }
+.sh-contact { display: flex; flex-direction: column; gap: 1.6mm; font-size: 3.1mm; color: #bbbbbb; }
+.sh-contact b { color: #ffffff; font-weight: 700; font-size: 2.4mm; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 1.5mm; }
+.theme-showroom .footer-note { border-top: 0.3mm solid #4d4d4d; color: #8d8d8d; font-size: 2.2mm; letter-spacing: 0.06em; text-transform: uppercase; }
+
+
+/* ==========================================================================
+   2. THEME BLUEPRINT ("Prüfprotokoll" · CAD Technical Datasheet)
+   IBM Plex Sans + Mono · Daylight CAD Grid Cover · 0px Radius · Cobalt #0F62FE + Amber #D97706
+   ========================================================================== */
+body.theme-blueprint {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, Arial, sans-serif;
+  color: #0F172A;
+}
+.theme-blueprint .p-grid {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(15, 98, 254, 0.08) 0.25mm, transparent 0.25mm),
+    linear-gradient(to bottom, rgba(15, 98, 254, 0.08) 0.25mm, transparent 0.25mm);
+  background-size: 8mm 8mm;
+  color: #0F172A;
+}
+.theme-blueprint .p-white { background: #FFFFFF; color: #0F172A; }
+.theme-blueprint .p-paper { background: #F4F6F9; color: #0F172A; }
+.theme-blueprint .p-navy  { background: #0F172A; color: #F8FAFC; }
+
+.theme-blueprint .brand__name { font-weight: 700; letter-spacing: -0.01em; }
+.theme-blueprint .brand__name small { font-family: "IBM Plex Mono", monospace; font-weight: 400; color: #475569; }
+.theme-blueprint .p-navy .brand__name small { color: #94A3B8; }
+
+/* Engineering Title Block on Blueprint Cover */
+.bp-titleblock {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 0.35mm solid #0F172A;
+  background: #FFFFFF;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.15mm;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bp-titleblock > div { padding: 1.4mm 2mm; }
+.bp-titleblock > div:last-child { border-left: 0.35mm solid #0F172A; background: #0F62FE; color: #FFFFFF; font-weight: 500; }
+
+.theme-blueprint .eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.55mm;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0F62FE;
+  margin: 0;
+}
+.theme-blueprint .p-navy .eyebrow { color: #78A9FF; }
+
+.theme-blueprint .h-display {
+  font-size: 12.2mm;
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  margin: 0;
+}
+.theme-blueprint .h-display .accent { color: #0F62FE; }
+.theme-blueprint .h2 {
+  font-size: 6.6mm;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.theme-blueprint .h3 { font-size: 3.7mm; font-weight: 700; line-height: 1.2; margin: 0; }
+.theme-blueprint .lead { font-size: 3.4mm; line-height: 1.42; color: #475569; margin: 0; }
+.theme-blueprint .body { font-size: 3.05mm; line-height: 1.45; margin: 0; }
+.theme-blueprint .muted { color: #475569; }
+.theme-blueprint .p-navy .muted { color: #94A3B8; }
+.theme-blueprint .mono { font-family: "IBM Plex Mono", monospace; }
+
+/* Blueprint CAD frame */
+.bp-frame {
+  position: relative;
+  background: #FFFFFF;
+  border: 0.35mm solid #0F172A;
+  padding: 1.8mm;
+}
+.bp-tick { position: absolute; width: 3.2mm; height: 3.2mm; border: 0.5mm solid #0F62FE; }
+.bp-tick--tl { top: -0.4mm; left: -0.4mm; border-right: 0; border-bottom: 0; }
+.bp-tick--tr { top: -0.4mm; right: -0.4mm; border-left: 0; border-bottom: 0; }
+.bp-tick--bl { bottom: -0.4mm; left: -0.4mm; border-right: 0; border-top: 0; }
+.bp-tick--br { bottom: -0.4mm; right: -0.4mm; border-left: 0; border-top: 0; }
+.bp-frame__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.15mm;
+  color: #475569;
+  padding-top: 1.5mm;
+  border-top: 0.25mm solid #DDE3EC;
+  margin-top: 1.5mm;
+}
+.bp-frame__meta strong { color: #0F172A; }
+
+.theme-blueprint .print-diagram__tag {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 0.3mm solid #0F62FE;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+.theme-blueprint .print-diagram__tag span { font-family: "IBM Plex Mono", monospace; color: #0F62FE; }
+
+/* Blueprint Spec Table (tabular rows instead of cards!) */
+.bp-spec {
+  border-top: 0.5mm solid #0F172A;
+  border-bottom: 0.5mm solid #0F172A;
+  background: #FFFFFF;
+}
+.bp-spec__row {
+  display: grid;
+  grid-template-columns: 10mm 1fr;
+  border-bottom: 0.25mm solid #CBD5E1;
+}
+.bp-spec__row:last-child { border-bottom: 0; }
+.bp-spec__idx {
+  background: #EDF5FF;
+  border-right: 0.25mm solid #CBD5E1;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 3.1mm;
+  font-weight: 500;
+  color: #0F62FE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bp-spec__cell { padding: 2.6mm 3mm; }
+.bp-spec__cell p { margin: 0.7mm 0 0; }
+
+/* Blueprint status chips (Amber signal!) */
+.bp-chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+.bp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4mm;
+  padding: 1mm 2.2mm;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.35mm;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 0.3mm solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+.bp-chip--dev { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+.bp-chip__dot { width: 1.7mm; height: 1.7mm; background: #D97706; display: inline-block; }
+.p-navy .bp-chip { background: rgba(248, 250, 252, 0.06); border-color: rgba(148, 163, 184, 0.35); color: #F8FAFC; }
+.p-navy .bp-chip--dev { background: rgba(217, 119, 6, 0.2); border-color: #F59E0B; color: #FBBF24; }
+
+/* Blueprint metrics & left-rule blocks */
+.bp-metrics { display: grid; grid-template-columns: 1fr 1fr; border: 0.3mm solid rgba(148, 163, 184, 0.28); }
+.bp-metric { padding: 2.6mm 3mm; border-right: 0.3mm solid rgba(148, 163, 184, 0.28); border-bottom: 0.3mm solid rgba(148, 163, 184, 0.28); }
+.bp-metric:nth-child(2n) { border-right: 0; }
+.bp-metric:nth-last-child(-n+2) { border-bottom: 0; }
+.bp-metric b { display: block; font-size: 9.5mm; font-weight: 700; line-height: 1; color: #78A9FF; font-variant-numeric: tabular-nums; }
+.bp-metric span { display: block; margin-top: 1mm; font-family: "IBM Plex Mono", monospace; font-size: 2.2mm; color: #CBD5E1; line-height: 1.3; }
+
+.bp-goals { display: flex; flex-direction: column; gap: 3mm; }
+.bp-goal { border-left: 0.9mm solid #0F62FE; background: #FFFFFF; padding: 2.5mm 3.2mm; border-top: 0.25mm solid #DDE3EC; border-right: 0.25mm solid #DDE3EC; border-bottom: 0.25mm solid #DDE3EC; }
+.bp-goal .idx { font-family: "IBM Plex Mono", monospace; font-size: 2.3mm; color: #0F62FE; margin: 0 0 0.7mm; }
+.bp-goal p { margin: 0.7mm 0 0; }
+
+.bp-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.8mm; counter-reset: bs; }
+.bp-steps li { counter-increment: bs; display: grid; grid-template-columns: 9.5mm 1fr; gap: 2mm; align-items: start; padding-bottom: 2.6mm; border-bottom: 0.25mm solid #DDE3EC; }
+.bp-steps li:last-child { border-bottom: 0; }
+.bp-steps li::before { content: "[0" counter(bs) "]"; font-family: "IBM Plex Mono", monospace; font-size: 2.6mm; font-weight: 500; color: #0F62FE; padding-top: 0.3mm; }
+
+.bp-sectors { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2mm; }
+.bp-sectors li { font-size: 3mm; line-height: 1.4; padding-left: 4mm; position: relative; color: #CBD5E1; }
+.bp-sectors li strong { color: #FFFFFF; }
+.bp-sectors li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2mm; height: 0.45mm; background: #78A9FF; }
+
+.bp-contact-box { border: 0.35mm solid #0F62FE; background: #EDF5FF; padding: 2.8mm 3.2mm; margin-top: auto; }
+.bp-contact-box small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 2.2mm; text-transform: uppercase; letter-spacing: 0.1em; color: #0043CE; margin-bottom: 0.8mm; }
+.bp-contact-box strong { font-family: "IBM Plex Mono", monospace; font-size: 3.45mm; color: #0F172A; word-break: break-all; }
+
+.bp-email { font-family: "IBM Plex Mono", monospace; font-size: 4mm; font-weight: 500; color: #78A9FF; margin: 0; word-break: break-all; }
+.bp-contact { display: flex; flex-direction: column; gap: 1.5mm; font-size: 3mm; color: #CBD5E1; }
+.bp-contact b { font-family: "IBM Plex Mono", monospace; font-size: 2.3mm; color: #78A9FF; margin-right: 1.5mm; }
+.theme-blueprint .footer-note { border-top: 0.25mm solid rgba(148, 163, 184, 0.25); font-family: "IBM Plex Mono", monospace; color: #94A3B8; }
+.theme-blueprint .p-grid .footer-note { border-top-color: #CBD5E1; color: #475569; }
+
+
+/* ==========================================================================
+   3. THEME INDUSTRIAL ("Teststrecke" · Full-Dark Obsidian + Signal Amber)
+   DM Sans 900 UPPERCASE + IBM Plex Mono · #09090B / #121216 · Signal Amber #F59E0B
+   ========================================================================== */
+body.theme-industrial {
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color: #F4F4F8;
+}
+.theme-industrial .p-obs  { background: #09090B; color: #F4F4F8; }
+.theme-industrial .p-dark { background: #121216; color: #F4F4F8; }
+
+/* Subtle industrial diagonal amber trim along top of cover & back */
+.ind-trim {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.2mm;
+  background: repeating-linear-gradient(
+    -45deg,
+    #F59E0B 0,
+    #F59E0B 2.2mm,
+    #09090B 2.2mm,
+    #09090B 4.4mm
+  );
+  z-index: 4;
+}
+
+.theme-industrial .brand__name { font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; font-size: 3.7mm; }
+.theme-industrial .brand__name small { font-family: "IBM Plex Mono", monospace; font-weight: 400; color: #A1A1AA; letter-spacing: 0.14em; }
+
+.theme-industrial .eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.45mm;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F59E0B;
+  margin: 0;
+}
+.theme-industrial .h-display {
+  font-size: 12.6mm;
+  font-weight: 900;
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.theme-industrial .h-display .accent { color: #F59E0B; }
+.theme-industrial .h2 {
+  font-size: 6.5mm;
+  font-weight: 900;
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.theme-industrial .h3 { font-size: 3.75mm; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.18; margin: 0; color: #F4F4F8; }
+.theme-industrial .lead { font-size: 3.35mm; line-height: 1.42; color: #D4D4D8; margin: 0; }
+.theme-industrial .body { font-size: 3.05mm; line-height: 1.44; color: #A1A1AA; margin: 0; }
+
+/* Industrial dark machine plate */
+.ind-plate {
+  border: 0.35mm solid rgba(245, 158, 11, 0.5);
+  background: #141418;
+  padding: 1.8mm;
+}
+.ind-plate__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.1mm;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #A1A1AA;
+  margin-top: 1.5mm;
+}
+.ind-plate__meta strong { color: #F59E0B; }
+
+.theme-industrial .print-diagram__tag {
+  background: rgba(9, 9, 11, 0.94);
+  color: #F4F4F8;
+  border: 0.25mm solid #F59E0B;
+}
+.theme-industrial .print-diagram__tag span { font-family: "IBM Plex Mono", monospace; color: #F59E0B; }
+
+/* Industrial horizontal watermark module cards */
+.ind-mods { display: flex; flex-direction: column; gap: 2.8mm; }
+.ind-mod {
+  position: relative;
+  border: 0.3mm solid rgba(244, 244, 248, 0.16);
+  border-left: 0.9mm solid #F59E0B;
+  background: #141418;
+  padding: 2.8mm 13mm 2.8mm 3.4mm;
+  overflow: hidden;
+}
+.ind-mod__bg {
+  position: absolute;
+  right: 2.5mm;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11mm;
+  font-weight: 900;
+  color: rgba(245, 158, 11, 0.12);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ind-mod p { margin: 0.8mm 0 0; position: relative; z-index: 1; }
+.ind-mod h3 { position: relative; z-index: 1; }
+
+/* Industrial KPI strip */
+.ind-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.ind-metric {
+  background: #09090B;
+  border: 0.3mm solid rgba(244, 244, 248, 0.14);
+  padding: 2.8mm 3mm;
+}
+.ind-metric b { display: block; font-size: 11mm; font-weight: 900; line-height: 1; color: #F59E0B; font-variant-numeric: tabular-nums; }
+.ind-metric span { display: block; margin-top: 1.2mm; font-family: "IBM Plex Mono", monospace; font-size: 2.2mm; text-transform: uppercase; letter-spacing: 0.08em; color: #A1A1AA; line-height: 1.3; }
+
+/* Industrial pill chips & CTA pill */
+.ind-chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+.ind-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4mm;
+  padding: 1mm 2.8mm;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.25mm;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 0.3mm solid rgba(244, 244, 248, 0.25);
+  color: #D4D4D8;
+}
+.ind-chip--amber { background: rgba(245, 158, 11, 0.18); border-color: #F59E0B; color: #FCD34D; }
+.ind-chip__dot { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #F59E0B; display: inline-block; }
+
+.ind-pill-cta {
+  display: block;
+  border-radius: 999px;
+  background: #F59E0B;
+  color: #09090B;
+  text-align: center;
+  padding: 2.5mm 4mm;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 3.1mm;
+  font-weight: 500;
+  margin-top: auto;
+}
+
+.ind-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3.2mm; counter-reset: is; }
+.ind-steps li { counter-increment: is; padding-left: 9mm; position: relative; }
+.ind-steps li::before {
+  content: "0" counter(is);
+  position: absolute;
+  left: 0; top: 0;
+  width: 6.5mm; height: 6.5mm;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.18);
+  border: 0.3mm solid #F59E0B;
+  color: #F59E0B;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 2.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ind-sectors { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.2mm; }
+.ind-sectors li { font-size: 3mm; color: #A1A1AA; border-bottom: 0.25mm solid rgba(244, 244, 248, 0.12); padding-bottom: 1.8mm; }
+.ind-sectors li:last-child { border-bottom: 0; }
+.ind-sectors li strong { color: #F4F4F8; text-transform: uppercase; font-size: 2.8mm; letter-spacing: 0.05em; display: block; }
+
+.ind-contact { display: flex; flex-direction: column; gap: 1.8mm; font-size: 3.1mm; color: #D4D4D8; }
+.ind-contact b { font-family: "IBM Plex Mono", monospace; font-size: 2.3mm; color: #F59E0B; letter-spacing: 0.12em; margin-right: 1.5mm; }
+.theme-industrial .footer-note { border-top: 0.25mm solid rgba(244, 244, 248, 0.14); font-family: "IBM Plex Mono", monospace; color: #71717A; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- Print Media ---------- */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body { width: 297mm; background: #fff; padding: 0; }
+  .screen-only { display: none !important; }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .panel-tag, .sheet-tag { display: none !important; }
+}

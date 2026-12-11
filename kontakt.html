@@ -9,7 +9,8 @@
   <link rel="icon" href="assets/img/emblem.png" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/dm-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css">
+  <script>(function(){try{var p=new URLSearchParams(location.search).get("theme"),t=p||localStorage.getItem("auner-theme");if(t==="blueprint"||t==="industrial"){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="blueprint"?"#F8FAFC":"#09090B");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/css/main.css?v=20261211">
   <noscript>
     <style>
       [data-reveal] { opacity: 1 !important; transform: none !important; }
@@ -36,6 +37,11 @@
         <a class="nav__link" href="team.html" data-i18n="nav.team">Team</a>
         <a class="nav__link" href="kontakt.html" data-i18n="nav.contact">Kontakt</a>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Design-Theme wählen" data-i18n-aria="theme.aria">
+        <button class="theme-switch__btn" type="button" data-theme-set="showroom" aria-pressed="true"><span class="theme-switch__dot theme-switch__dot--showroom" aria-hidden="true"></span><span data-i18n="theme.showroom">Showroom</span></button>
+        <button class="theme-switch__btn" type="button" data-theme-set="blueprint" aria-pressed="false"><span class="theme-switch__dot theme-switch__dot--blueprint" aria-hidden="true"></span><span data-i18n="theme.blueprint">Prüfprotokoll</span></button>
+        <button class="theme-switch__btn" type="button" data-theme-set="industrial" aria-pressed="false"><span class="theme-switch__dot theme-switch__dot--industrial" aria-hidden="true"></span><span data-i18n="theme.industrial">Teststrecke</span></button>
+      </div>
       <div class="lang" data-lang="de" role="group" aria-label="Sprache wechseln" data-i18n-aria="lang.aria">
         <span class="lang__thumb" aria-hidden="true"></span>
         <button class="lang__btn" type="button" data-lang-set="de" aria-pressed="true" data-i18n-aria="lang.de">DE</button>
@@ -51,6 +57,14 @@
       <a class="nav__link" href="maschine.html" data-i18n="nav.machine">Maschine</a>
       <a class="nav__link" href="team.html" data-i18n="nav.team">Team</a>
       <a class="nav__link" href="kontakt.html" data-i18n="nav.contact">Kontakt</a>
+      <div class="nav__menu-themes">
+        <span class="nav__menu-themes-label" data-i18n="theme.label">Design-Theme</span>
+        <div class="nav__menu-themes-row" role="group" aria-label="Design-Theme wählen" data-i18n-aria="theme.aria">
+          <button class="theme-switch__btn" type="button" data-theme-set="showroom" aria-pressed="true"><span class="theme-switch__dot theme-switch__dot--showroom" aria-hidden="true"></span><span data-i18n="theme.showroom">Showroom</span></button>
+          <button class="theme-switch__btn" type="button" data-theme-set="blueprint" aria-pressed="false"><span class="theme-switch__dot theme-switch__dot--blueprint" aria-hidden="true"></span><span data-i18n="theme.blueprint">Prüfprotokoll</span></button>
+          <button class="theme-switch__btn" type="button" data-theme-set="industrial" aria-pressed="false"><span class="theme-switch__dot theme-switch__dot--industrial" aria-hidden="true"></span><span data-i18n="theme.industrial">Teststrecke</span></button>
+        </div>
+      </div>
       <div class="nav__menu-footer">
         <a class="nav__menu-email" href="mailto:info@ingenieurbuero-auner.com">info@ingenieurbuero-auner.com</a>
         <span class="chip chip--dev"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="chip.dev">In Entwicklung</span></span>
@@ -65,7 +79,7 @@
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow" data-i18n="page.contact.eyebrow">Kontakt</p>
-          <h1 class="h-display" style="font-size: clamp(2rem, 1.6rem + 2.2vw, 3rem);" data-i18n="page.contact.title">Sprechen Sie direkt mit uns.</h1>
+          <h1 class="h-display" data-i18n="page.contact.title">Sprechen Sie direkt mit uns.</h1>
           <p class="lead" data-i18n="page.contact.sub">Lassen Sie uns über den Grabenaushub von morgen sprechen.</p>
         </div>
       </div>
@@ -231,7 +245,7 @@
   </footer>
 
 </div>
-<script src="assets/js/i18n.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/i18n.js?v=20261211" defer></script>
+<script src="assets/js/main.js?v=20261211" defer></script>
 </body>
 </html>
